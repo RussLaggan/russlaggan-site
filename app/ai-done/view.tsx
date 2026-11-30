@@ -5,6 +5,7 @@ import {
   BUILDOUT,
   BUILDOUT_PROVIDE,
   CLOSER,
+  ELITE,
   HERO,
   INCLUDED,
   ONGOING,
@@ -17,6 +18,8 @@ import {
   VIDEOS,
   faq,
 } from "./copy";
+import { NeedsRussOk } from "./needs-russ-ok-block";
+import { showNeedsRussOk } from "./needs-russ-ok";
 
 function Check() {
   return (
@@ -178,7 +181,39 @@ export function PageView() {
                 </p>
               </div>
             </article>
+
+            <article className="bkb-plan" id="elite" aria-label={ELITE.name}>
+              <div className="offer-card">
+                <p className="bkb-eyebrow">{ELITE.eyebrow}</p>
+                <h2 className="offer-title" style={{ fontSize: "32px", margin: "0" }}>
+                  {ELITE.name}
+                </h2>
+                <p>{ELITE.summary}</p>
+                <h3 style={{ marginTop: "28px" }}>{ELITE.monthOneLabel}</h3>
+                <Items items={INCLUDED} />
+                <p style={{ marginTop: "14px" }}>{ELITE.skipMonthOne}</p>
+                <h3 style={{ marginTop: "28px" }}>{ELITE.monthlyLabel}</h3>
+                <Items items={ELITE.monthly} />
+                <h3 style={{ marginTop: "28px" }}>{ELITE.laneALabel}</h3>
+                <Items items={ELITE.laneA} />
+                <h3 style={{ marginTop: "28px" }}>{ELITE.laneBLabel}</h3>
+                <Items items={ELITE.laneB} />
+                <p style={{ marginTop: "28px" }}>{ELITE.boundaries}</p>
+                <p style={{ marginTop: "14px" }}>{ELITE.close}</p>
+              </div>
+              <div className="offer-pay">
+                <p style={{ color: "#71717a" }}>{ELITE.eyebrow}</p>
+                <p className="big">{ELITE.price}</p>
+                <p>{ELITE.priceCaption}</p>
+                <p className="bkb-terms">{ELITE.terms}</p>
+                <a className="btn" href="#contact" data-interest="AI Done">
+                  {ELITE.cta}
+                </a>
+                <p style={{ marginTop: "14px", color: "#71717a", fontSize: "14px" }}>{ELITE.ctaHelp}</p>
+              </div>
+            </article>
           </div>
+          {showNeedsRussOk() ? <NeedsRussOk /> : null}
         </div>
       </section>
 
@@ -238,6 +273,9 @@ export function PageView() {
             <p>{SITE_BIO}</p>
             <div className="hero-actions">
               <BuyButton label={CLOSER.primaryCta} plan="buildout" />
+              <a className="btn ghost" href="#contact" data-interest="AI Done">
+                {ELITE.cta}
+              </a>
               <a className="btn ghost" href="#contact">
                 {CLOSER.secondaryCta}
               </a>

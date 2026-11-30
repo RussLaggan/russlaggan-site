@@ -109,11 +109,86 @@
   font-size: 15px;
   line-height: 1.5;
 }
+.bkb-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bkb-plan .offer-pay > .btn {
+  width: 100%;
+  margin-top: 22px;
+  min-height: 44px;
+}
+.bkb-russ-ok {
+  margin-top: 28px;
+  padding: 28px;
+  border-radius: 16px;
+  border: 2px solid #d4ff00;
+  background:
+    radial-gradient(46% 38% at 0% 0%, rgba(212, 255, 0, 0.16), transparent 68%),
+    #090909;
+  color: #f4f4f5;
+}
+.bkb .bkb-russ-ok h2 {
+  margin: 0;
+  color: #d4ff00;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+}
+.bkb .bkb-russ-ok h3 {
+  margin: 28px 0 0;
+  color: #d4ff00;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.bkb-russ-ok p,
+.bkb-russ-ok li {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.bkb-russ-ok p { margin: 14px 0 0; }
+.bkb-russ-ok ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+.bkb-russ-ok-live {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 3px solid #d4ff00;
+  color: #fff;
+  font-weight: 650;
+}
+.bkb-russ-ok-option {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 255, 0, 0.35);
+}
+.bkb .bkb-russ-ok-option h3 { margin-top: 0; }
+.bkb-russ-ok-option.is-recommended { border-color: #d4ff00; }
 
 @media (max-width: 860px) {
   .bkb-solve { font-size: 24px; }
   .bkb .hero-actions { flex-direction: column; align-items: stretch; }
   .bkb .hero-actions .bkb-buy,
-  .bkb .hero-actions .bkb-buy .btn { width: 100%; }
+  .bkb .hero-actions .bkb-buy .btn,
+  .bkb .hero-actions > .btn { width: 100%; }
   .bkb-plan .offer-pay .big { font-size: 48px; }
+  .bkb-russ-ok { padding: 20px; }
 }
