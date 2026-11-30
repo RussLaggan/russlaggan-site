@@ -9,6 +9,7 @@ export function BuyButton({
   variant = "solid",
   trackOption = false,
   promo,
+  from,
   className,
 }: {
   label?: string;
@@ -17,12 +18,15 @@ export function BuyButton({
   trackOption?: boolean;
   /** Opt-in sale flag. The server maps it to its own promotion code. */
   promo?: "bf";
+  /** Sale page to return to after cancel or error. The server accepts only its allow-list. */
+  from?: "/black-friday" | "/cyber-monday";
   className?: string;
 }) {
   return (
     <form action="/api/bkb-checkout" method="post" className={trackOption ? "bkb-buy has-addon" : "bkb-buy"}>
       <input type="hidden" name="plan" value={plan} />
       {promo ? <input type="hidden" name="promo" value={promo} /> : null}
+      {from ? <input type="hidden" name="from" value={from} /> : null}
       {trackOption ? (
         <label className="bkb-track-opt">
           <input type="checkbox" name="addon" value="track" />

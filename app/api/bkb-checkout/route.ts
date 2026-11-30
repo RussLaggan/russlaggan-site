@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { CHECKOUT_COPY } from "@/app/ai-done/copy";
-import { SALE } from "@/app/black-friday/copy";
+import { SALE, saleReturnPage } from "@/app/black-friday/copy";
 import {
   LEGACY_BILLING_MODEL,
   LEGACY_SETUP_OFFER,
@@ -26,12 +26,12 @@ export const runtime = "nodejs";
 const BUILDOUT_PRICE = process.env.STRIPE_PRICE_AI_DONE || "price_1UXtntKFIl1mC1gNx9QJKWUy";
 const PAGE = "/ai-done";
 
-// Sale landing page (/black-friday). promo=bf is opt-in and only changes the partnership checkout:
+// Sale landing pages (/black-friday and /cyber-monday). promo=bf is opt-in and only changes the partnership checkout:
 // the LARRYSDISCOUNT promotion code is pre-applied server-side. The client never sends a Stripe ID.
 // If Stripe refuses the discount (inactive, exhausted, expired), checkout falls back to the
 // standard session with the promo code field open, and the page shows the code.
+// Cancel and error returns go to the sale page the buyer came from, or /black-friday.
 const SALE_PROMO_PARAM = "bf";
-const SALE_PAGE = "/black-friday";
 const SALE_PROMOTION_CODE = "promo_1UfR7SKFIl1mC1gN3uKuMSa3"; // LARRYSDISCOUNT
 
 function back(origin: string, reason: string, anchor: string, page: string = PAGE) {
@@ -50,11 +50,13 @@ export async function POST(request: Request) {
   let requested = "buildout";
   let addon = "";
   let promo = "";
+  let from = "";
   try {
     const form = await request.formData();
     requested = String(form.get("plan") || "buildout");
     addon = String(form.get("addon") || "");
     promo = String(form.get("promo") || "");
+    from = String(form.get("from") || "");
   } catch {
     // No form body: treat as the buildout.
   }
@@ -65,7 +67,7 @@ export async function POST(request: Request) {
     return back(origin, "unavailable", "options");
   }
   const sale = plan === "partnership" && promo === SALE_PROMO_PARAM;
-  const returnPage = sale ? SALE_PAGE : PAGE;
+  const returnPage = sale ? saleReturnPage(from, request.headers.get("referer")) : PAGE;
 
   const secret = process.env.STRIPE_SECRET_KEY;
   if (!secret) {
