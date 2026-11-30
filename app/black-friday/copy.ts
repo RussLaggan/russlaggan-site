@@ -12,6 +12,11 @@ export const SALE_NAME_BY_PATH: Record<SalePath, string> = {
   "/cyber-monday": "Cyber Monday sale",
 };
 
+export const CTA_BY_PATH: Record<SalePath, string> = {
+  "/black-friday": "Start for $1,000 today",
+  "/cyber-monday": "Start for $1,000",
+};
+
 /** Used when a sale checkout does not name an allowed page. */
 export const DEFAULT_SALE_PATH: SalePath = "/black-friday";
 
@@ -50,7 +55,7 @@ export const SALE = {
   thenPrice: "then $497 a month",
   thenCaption: "for 12 months starting next month",
   commitment: "12-month commitment",
-  cta: "Start for $1,000 today",
+  cta: CTA_BY_PATH["/black-friday"],
   secure: "Secure checkout by Stripe. Nothing to copy or paste.",
   deliveredTitle: "What you get",
   monthOneLabel: "Month 1, the full systems buildout",

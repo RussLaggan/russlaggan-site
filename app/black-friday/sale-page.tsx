@@ -3,7 +3,7 @@ import { Anton } from "next/font/google";
 import { BuyButton, CheckoutNotice } from "@/app/ai-done/checkout";
 import { INCLUDED, ONGOING } from "@/app/ai-done/copy";
 import { site } from "@/site";
-import { SALE, SALE_NAME_BY_PATH, type SalePath, saleTitle } from "./copy";
+import { CTA_BY_PATH, SALE, SALE_NAME_BY_PATH, type SalePath, saleTitle } from "./copy";
 import "./black-friday.css";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], display: "swap" });
@@ -47,7 +47,7 @@ function Items({ items }: { items: string[] }) {
 }
 
 function Buy({ path }: { path: SalePath }) {
-  return <BuyButton plan="partnership" promo="bf" from={path} label={SALE.cta} className="bf-btn" />;
+  return <BuyButton plan="partnership" promo="bf" from={path} label={CTA_BY_PATH[path]} className="bf-btn" />;
 }
 
 export function SalePage({ path }: { path: SalePath }) {

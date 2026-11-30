@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { SALE, SALE_NAME_BY_PATH, DEFAULT_SALE_PATH, saleReturnPage, saleReturnPath, saleTitle } from "../app/black-friday/copy.ts";
+import { CTA_BY_PATH, SALE, SALE_NAME_BY_PATH, DEFAULT_SALE_PATH, saleReturnPage, saleReturnPath, saleTitle } from "../app/black-friday/copy.ts";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -11,6 +11,9 @@ test("each sale route keeps its own name and the price is not phrased as dollars
   assert.equal(saleTitle("/black-friday"), "Black Friday sale: AI Done");
   assert.equal(saleTitle("/cyber-monday"), "Cyber Monday sale: AI Done");
   assert.equal(DEFAULT_SALE_PATH, "/black-friday");
+  assert.equal(CTA_BY_PATH["/black-friday"], "Start for $1,000 today");
+  assert.equal(CTA_BY_PATH["/cyber-monday"], "Start for $1,000");
+  assert.equal(SALE.cta, "Start for $1,000 today");
   assert.equal(SALE.regular, "$2,500");
   assert.equal(SALE.price, "$1,000");
   assert.equal(SALE.thenPrice, "then $497 a month");
@@ -59,6 +62,8 @@ test("pages, sitemap, and checkout keep both sale routes on the same promo", () 
   assert.equal(shared.includes("saleTitle(path)"), true);
   assert.equal(shared.includes("${site.url}${path}"), true);
   assert.equal(shared.includes("SALE_NAME_BY_PATH[path]"), true);
+  assert.equal(shared.includes("CTA_BY_PATH[path]"), true);
+  assert.equal(shared.includes("SALE.cta"), false);
   assert.equal(shared.includes('plan="partnership"'), true);
   assert.equal(shared.includes('promo="bf"'), true);
   assert.equal(shared.includes("from={path}"), true);
