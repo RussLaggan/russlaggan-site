@@ -26,7 +26,7 @@ export const OPTIONS = {
   label: "How you start",
   title: "A year together, or one month.",
   intro:
-    "We start with the AI you already use and get it set up right, then add the Grok and Claude workflows we use in our own business. The 12-month partnership is the one we recommend. The 1-month buildout is a single payment if you want the setup only. After a buildout, AI Done Track is optional.",
+    "We start with the AI you already use and get it set up right, then add the Grok and Claude workflows we use in our own business. The 12-month partnership is the one we recommend. The 1-month buildout is a single payment if you want the setup only. After a buildout, AI Done Track is optional. If you want the work done for you, AI Operator Elite is $2,000 a month, all-in, by application.",
 };
 
 export const PARTNERSHIP = {
@@ -56,6 +56,44 @@ export const BUILDOUT = {
   terms: "About 30 days. One payment of $4,500. No subscription and nothing renews unless you add Track below.",
   cta: "Start the 1-month buildout",
   trackOption: "Add AI Done Track: $497/month starting next month. Month to month, cancel anytime.",
+};
+
+export const ELITE = {
+  id: "elite",
+  eyebrow: "By application",
+  name: "AI Operator Elite",
+  summary:
+    "For clients who keep asking us to do the work for them. Everything in the AI Done buildout, plus our crew runs one growth recipe for you every month.",
+  monthOneLabel: "Month 1, the full systems buildout (same as AI Done today)",
+  skipMonthOne: "If you're already an AI Done client, you skip month 1.",
+  monthlyLabel: "Every month after that",
+  monthly: [
+    'The monthly group "What changed in AI" update and training (60 minutes, recorded)',
+    "A monthly one-on-one strategy call with Russ (up to 60 minutes)",
+    "One production lane, run for you. Pick a lane. You can switch once a quarter with 30 days' notice.",
+  ],
+  laneALabel: "Lane A: Content",
+  laneA: [
+    "1 newsletter, written, built, and sent",
+    "1 PREP record session (plan, record, edit, post), up to 60 minutes",
+    "Up to 8 edited short clips, posted to up to 3 platforms",
+    "Up to 2 website content updates",
+  ],
+  laneBLabel: "Lane B: Attraction",
+  laneB: [
+    "2 webinars a month (every other week, up to 60 minutes live each): topic and slide outline, registration page, 2 reminder emails, running the tech live, the replay, and 2 clips per webinar",
+    "1 follow-up newsletter",
+  ],
+  boundaries:
+    "Ad spend, paid tools beyond the HighLevel sub-account, and your own CRM or brokerage systems are not included. You pay those directly. Anything outside this list gets a quote first.",
+  close:
+    "AI Done gets you set up and teaches you to run it. That's the deal. Want us to do the work for you? That's Elite. Anything else, we quote it first. No surprises either way.",
+  price: "$2,000",
+  priceCaption: "a month, all-in.",
+  terms: "No separate setup fee. The $497 monthly fee is not added on top. Apply, and we'll book a call.",
+  cta: "Apply / book a call",
+  ctaHelp: "We'll reply and book a call. There's no self-serve checkout for Elite.",
+  interest: "AI Done",
 };
 
 export const INCLUDED = [
@@ -122,6 +160,11 @@ export const STEPS = {
       when: "After month 12",
       title: "The partnership ends",
       body: "The 12-month commitment is complete. Continue month to month at $497 only if you choose to.",
+    },
+    {
+      when: "By application",
+      title: "AI Operator Elite",
+      body: "Elite is $2,000 a month, all-in. Apply, and we'll book a call. If you're already on the 12-month partnership, the $497 monthly fee does not stack on top of Elite. There's no self-serve checkout for this tier.",
     },
   ],
 };
@@ -210,6 +253,18 @@ export const faq = [
   {
     q: "What does the rest of the year include?",
     a: "After month 1, the 12-month partnership includes ongoing maintenance, additional training, updates, and troubleshooting.",
+  },
+  {
+    q: "What is AI Operator Elite?",
+    a: "Elite is $2,000 a month, all-in, for clients who want us to do the work for them. It includes the AI Done buildout, the monthly group training, a monthly strategy call with Russ, and one production lane we run for you: Content (newsletter, a PREP record session, clips, and website updates) or Attraction (two webinars a month and a follow-up newsletter). You apply, and we book a call. There's no self-serve checkout.",
+  },
+  {
+    q: "How do I pay for Elite?",
+    a: "Elite is $2,000 a month, all-in. The $497 monthly fee is not added on top. There is no Elite checkout on this page. Use Apply / book a call, and we'll go over fit, timing, and how billing works.",
+  },
+  {
+    q: "Can I switch from the 12-month partnership to Elite?",
+    a: "Ask on the call. We'll tell you what that looks like for your current plan before anything changes.",
   },
 ];
 

@@ -42,6 +42,15 @@ const offerSchema = {
       url,
       description: "One payment of $4,500 for about 30 days of consulting and systems setup.",
     },
+    {
+      "@type": "Offer",
+      name: "AI Operator Elite",
+      price: "2000",
+      priceCurrency: "USD",
+      url,
+      description:
+        "$2,000 a month, all-in, by application. No separate setup fee. The $497 monthly fee is not added on top. There is no self-serve checkout.",
+    },
   ],
 };
 
