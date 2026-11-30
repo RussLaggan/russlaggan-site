@@ -12,6 +12,7 @@ const paths = [
   "/coaching",
   "/coffee-mug-test",
   "/consulting",
+  "/cyber-monday",
   "/jellyfish-method",
   "/jumpstart",
   "/legacy",
