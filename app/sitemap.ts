@@ -23,6 +23,8 @@ const paths = [
   "/sphere-and-lead-generation",
   "/three-recipes",
   "/trainer",
+  "/webinar-ai-operator",
+  "/webinar-best-known-brand",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
