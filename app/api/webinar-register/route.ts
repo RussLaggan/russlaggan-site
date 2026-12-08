@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SEAT_CAP } from "@/components/webinar/types";
 
 const TAGS = {
   "ai-operator": "Webinar Dec 14 AI Operator Registered",
@@ -7,11 +8,52 @@ const TAGS = {
 
 type WebinarId = keyof typeof TAGS;
 
+type PeopleList = {
+  meta?: { total_count?: unknown; total?: unknown };
+  _metadata?: { total?: unknown; total_count?: unknown };
+  total_count?: unknown;
+  total?: unknown;
+  people?: unknown;
+};
+
 function notConnected() {
   return NextResponse.json(
     { error: "not_connected", message: "Registration is not connected yet" },
     { status: 503 }
   );
+}
+
+function readCount(json: PeopleList | null) {
+  const raw =
+    json?.meta?.total_count ??
+    json?.meta?.total ??
+    json?._metadata?.total_count ??
+    json?._metadata?.total ??
+    json?.total_count ??
+    json?.total;
+  if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+  if (typeof raw === "string" && raw.trim() !== "" && Number.isFinite(Number(raw))) return Number(raw);
+  return null;
+}
+
+function personEmails(person: Record<string, unknown>) {
+  const found: string[] = [];
+  if (typeof person.email === "string") found.push(person.email);
+  if (Array.isArray(person.emails)) {
+    for (const item of person.emails) {
+      if (typeof item === "string") found.push(item);
+      else if (item && typeof item === "object" && typeof (item as { value?: unknown }).value === "string") {
+        found.push((item as { value: string }).value);
+      }
+    }
+  }
+  return found.map((value) => value.trim().toLowerCase());
+}
+
+function personHasTag(person: Record<string, unknown>, tag: string) {
+  if (!Array.isArray(person.tags)) return false;
+  const want = tag.toLowerCase();
+  return person.tags.some((item) => String(item).trim().toLowerCase() === want);
 }
 
 export async function POST(request: Request) {
@@ -43,6 +85,34 @@ export async function POST(request: Request) {
     Authorization: `Bearer ${key}`,
     "Content-Type": "application/json",
   };
+
+  const counted = await fetch(`${base}/people?tag=${encodeURIComponent(tag)}&limit=1`, {
+    headers,
+    cache: "no-store",
+  });
+  const countedJson = (await counted.json().catch(() => null)) as PeopleList | null;
+  const taken = counted.ok ? readCount(countedJson) : null;
+  if (taken === null) {
+    return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
+  }
+
+  if (taken >= SEAT_CAP) {
+    const lookup = await fetch(`${base}/people?email=${encodeURIComponent(email)}&limit=25`, {
+      headers,
+      cache: "no-store",
+    });
+    const lookupJson = (await lookup.json().catch(() => null)) as PeopleList | null;
+    const people = Array.isArray(lookupJson?.people) ? lookupJson.people : [];
+    const already = people.some((item) => {
+      if (!item || typeof item !== "object") return false;
+      const person = item as Record<string, unknown>;
+      return personEmails(person).includes(email.toLowerCase()) && personHasTag(person, tag);
+    });
+    if (!already) {
+      return NextResponse.json({ error: "full" }, { status: 409 });
+    }
+    return NextResponse.json({ ok: true });
+  }
 
   const createBody: Record<string, unknown> = {
     firstName: first,

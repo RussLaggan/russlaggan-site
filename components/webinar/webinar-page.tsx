@@ -1,6 +1,6 @@
 import { hosts } from "./hosts";
 import { RegisterForm } from "./register-form";
-import type { WebinarData } from "./types";
+import { SEAT_CAP, type WebinarData } from "./types";
 
 function CheckIcon() {
   return (
@@ -10,60 +10,53 @@ function CheckIcon() {
   );
 }
 
-function OperatorOffer() {
-  return (
-    <section>
-      <article className="lattice-card">
-        <p className="label">AI Operator</p>
-        <h3>Want us to coach you through it?</h3>
-        <p>
-          AI Operator is our AI coaching and consulting package. We work with you to put AI to work in your business, step by step.
-        </p>
+function Offer({ data }: { data: WebinarData }) {
+  if (data.id === "ai-operator") {
+    return (
+      <article className="lattice-card wb-offer">
+        <p className="label">AI Done</p>
+        <h3>Want AI that actually works for your business?</h3>
+        <p>AI Done is a done-for-you AI setup for real estate agents and local business owners, built by Russ and Brett.</p>
         <p className="wb-cta">
           <a className="btn" href="#contact" data-interest="AI Done">
-            Ask about AI Operator
+            Ask about AI Done
           </a>
         </p>
       </article>
-    </section>
+    );
+  }
+
+  return (
+    <article className="lattice-card wb-offer">
+      <h3>Best Known Brand</h3>
+      <p>We make your business the best known brand in your local market, so prospects come to you. We only take one client per market.</p>
+      <p className="wb-cta">
+        <a className="btn" href="#contact">
+          Ask about Best Known Brand
+        </a>
+      </p>
+    </article>
   );
 }
 
-function BrandOffer({ data }: { data: WebinarData }) {
+function Bridge({ data }: { data: WebinarData }) {
+  const { bridge } = data;
   return (
-    <>
-      <div className="wb-systems">
-        {data.systems?.map((system) => (
-          <article className="lattice-card" key={system.name}>
-            <h3>{system.name}</h3>
-            <p>{system.goal}</p>
-          </article>
-        ))}
-      </div>
-      <div className="wb-offers">
-        <article className="lattice-card">
-          <span className="wb-badge">Recommended</span>
-          <h3>Best Known Brand</h3>
-          <p>
-            A six-month program. Includes Signature Brand, plus the five systems. One client per category per market. We host the site during the program. After the sixth payment, it transfers to you.
-          </p>
-          <p className="wb-cta">
-            <a className="btn" href="#contact">
-              Ask about Best Known Brand
-            </a>
-          </p>
-        </article>
-        <article className="lattice-card wb-offer-quiet">
-          <h3>Signature Brand</h3>
-          <p>AI setup and training plus two websites. No market exclusivity.</p>
-          <p className="wb-cta">
-            <a className="btn ghost" href="#contact">
-              Ask about Signature Brand
-            </a>
-          </p>
-        </article>
-      </div>
-    </>
+    <article className={bridge.button ? "lattice-card wb-bridge" : "lattice-card wb-bridge wb-bridge-quiet"}>
+      <h3>{bridge.heading}</h3>
+      <p>{bridge.body}</p>
+      <p className="wb-cta">
+        {bridge.button ? (
+          <a className="btn" href={bridge.href}>
+            {bridge.cta}
+          </a>
+        ) : (
+          <a className="wb-bridge-link" href={bridge.href}>
+            {bridge.cta}
+          </a>
+        )}
+      </p>
+    </article>
   );
 }
 
@@ -84,6 +77,7 @@ export function WebinarPage({ data }: { data: WebinarData }) {
             {data.titleTail}
           </h1>
           <p className="lede">{data.subtitle}</p>
+          <p className="wb-seats wb-seats-hero">Limited to {SEAT_CAP} seats</p>
         </div>
       </section>
       <div className="wrap wb-main">
@@ -92,6 +86,7 @@ export function WebinarPage({ data }: { data: WebinarData }) {
           <a className="btn" href="#register">
             Save my seat
           </a>
+          <span className="wb-seats">Limited to {SEAT_CAP} seats</span>
         </p>
 
         <h2>Your hosts</h2>
@@ -110,17 +105,19 @@ export function WebinarPage({ data }: { data: WebinarData }) {
           ))}
         </div>
 
-        <h2>What you will learn</h2>
-        <ul className="wb-learn">
-          {data.learn.map((item) => (
+        <h2>The 10 problems we'll talk about</h2>
+        <ol className="wb-learn">
+          {data.learn.map((item, index) => (
             <li key={item}>
               <CheckIcon />
-              <span>{item}</span>
+              <span>
+                {index + 1}. {item}
+              </span>
             </li>
           ))}
-        </ul>
+        </ol>
 
-        {data.id === "ai-operator" ? <OperatorOffer /> : <BrandOffer data={data} />}
+        <Offer data={data} />
 
         <h2>When</h2>
         <p className="wb-when">{data.when}</p>
@@ -137,7 +134,9 @@ export function WebinarPage({ data }: { data: WebinarData }) {
         </p>
 
         <h2 id="register">Register</h2>
+        <p className="wb-seats">Limited to {SEAT_CAP} seats</p>
         <RegisterForm data={data} />
+        <Bridge data={data} />
 
         <p className="wb-note">Free to attend. Nothing in this training is a promise of income or results.</p>
       </div>

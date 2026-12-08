@@ -1,22 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { ZOOM_PLACEHOLDER } from "./hosts";
+import { zoomLinkFor } from "./hosts";
 import type { WebinarData } from "./types";
 
-function googleHref(data: WebinarData) {
+function pageUrl(data: WebinarData) {
+  return `https://www.russlaggan.com${data.seo.path}`;
+}
+
+function joinLine(zoom: string, page: string) {
+  if (zoom) return `Join on Zoom: ${zoom} ${page}`;
+  return `Zoom link will be emailed after you register. ${page}`;
+}
+
+function googleHref(data: WebinarData, zoom: string) {
+  const page = pageUrl(data);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: data.eventTitle,
     dates: `${data.calendarStart}/${data.calendarEnd}`,
-    details: `${data.subtitle} Join: ${ZOOM_PLACEHOLDER} ${data.seo.path}`,
-    location: ZOOM_PLACEHOLDER,
+    details: `${data.subtitle} ${joinLine(zoom, page)}`,
+    location: zoom || page,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-function icsBody(data: WebinarData) {
-  const page = `https://www.russlaggan.com${data.seo.path}`;
+function icsEscape(value: string) {
+  return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+}
+
+function icsBody(data: WebinarData, zoom: string) {
+  const page = pageUrl(data);
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -28,9 +42,9 @@ function icsBody(data: WebinarData) {
     "DTSTAMP:20261208T000000Z",
     `DTSTART:${data.calendarStart}`,
     `DTEND:${data.calendarEnd}`,
-    `SUMMARY:${data.eventTitle}`,
-    `DESCRIPTION:${data.subtitle} Join: ${ZOOM_PLACEHOLDER} ${page}`,
-    `LOCATION:${ZOOM_PLACEHOLDER}`,
+    `SUMMARY:${icsEscape(data.eventTitle)}`,
+    `DESCRIPTION:${icsEscape(`${data.subtitle} ${joinLine(zoom, page)}`)}`,
+    `LOCATION:${icsEscape(zoom || page)}`,
     `URL:${page}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -38,8 +52,8 @@ function icsBody(data: WebinarData) {
   return lines.join("\r\n");
 }
 
-function downloadIcs(data: WebinarData) {
-  const blob = new Blob([icsBody(data)], { type: "text/calendar;charset=utf-8" });
+function downloadIcs(data: WebinarData, zoom: string) {
+  const blob = new Blob([icsBody(data, zoom)], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -51,7 +65,9 @@ function downloadIcs(data: WebinarData) {
 }
 
 export function RegisterForm({ data }: { data: WebinarData }) {
+  const zoom = zoomLinkFor(data.id);
   const [sent, setSent] = useState(false);
+  const [full, setFull] = useState(false);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -79,6 +95,10 @@ export function RegisterForm({ data }: { data: WebinarData }) {
         setError("Registration is not connected yet.");
         return;
       }
+      if (payload.error === "full") {
+        setFull(true);
+        return;
+      }
       if (!res.ok || payload.ok === false) {
         setError("Something went wrong. Please try again.");
         return;
@@ -92,16 +112,35 @@ export function RegisterForm({ data }: { data: WebinarData }) {
     }
   }
 
+  if (full) {
+    return (
+      <article className="lattice-card wb-form">
+        <p className="wb-err" role="alert">
+          This webinar is full.
+        </p>
+      </article>
+    );
+  }
+
   if (sent) {
     return (
       <article className="lattice-card wb-form wb-thanks">
         <h3>You're registered.</h3>
         <p>Check your email for your confirmation and the link to join.</p>
+        {zoom ? (
+          <p className="wb-cta">
+            <a className="btn" href={zoom} target="_blank" rel="noopener noreferrer">
+              Join on Zoom
+            </a>
+          </p>
+        ) : (
+          <p>Zoom link will be emailed after you register.</p>
+        )}
         <div className="wb-cal">
-          <a className="btn ghost" href={googleHref(data)} target="_blank" rel="noopener noreferrer">
+          <a className="btn ghost" href={googleHref(data, zoom)} target="_blank" rel="noopener noreferrer">
             Add to Google Calendar
           </a>
-          <button className="btn ghost" type="button" onClick={() => downloadIcs(data)}>
+          <button className="btn ghost" type="button" onClick={() => downloadIcs(data, zoom)}>
             Download .ics
           </button>
         </div>

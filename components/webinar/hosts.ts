@@ -1,5 +1,16 @@
-export const ZOOM_PLACEHOLDER =
-  "ZOOM LINK PLACEHOLDER: we have asked Russ for the Zoom link";
+import type { WebinarId } from "./types";
+
+export const ZOOM_LINK_AI_DONE = ""; // ZOOM LINK PLACEHOLDER: waiting on Russ
+export const ZOOM_LINK_BEST_KNOWN_BRAND = ""; // ZOOM LINK PLACEHOLDER: waiting on Russ
+
+const ZOOM_LINKS: Record<WebinarId, string> = {
+  "ai-operator": ZOOM_LINK_AI_DONE,
+  "best-known-brand": ZOOM_LINK_BEST_KNOWN_BRAND,
+};
+
+export function zoomLinkFor(id: WebinarId) {
+  return ZOOM_LINKS[id].trim();
+}
 
 export const hosts = [
   {

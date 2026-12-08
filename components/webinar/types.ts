@@ -1,13 +1,18 @@
 export type WebinarId = "ai-operator" | "best-known-brand";
 
+export const SEAT_CAP = 100;
+
 export type TimeZone = {
   zone: string;
   time: string;
 };
 
-export type SystemCard = {
-  name: string;
-  goal: string;
+export type WebinarBridge = {
+  heading: string;
+  body: string;
+  href: string;
+  cta: string;
+  button: boolean;
 };
 
 export type WebinarData = {
@@ -21,7 +26,7 @@ export type WebinarData = {
   learn: string[];
   when: string;
   times: TimeZone[];
-  systems?: SystemCard[];
+  bridge: WebinarBridge;
   eventTitle: string;
   calendarStart: string;
   calendarEnd: string;
