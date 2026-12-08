@@ -1,5 +1,8 @@
 import type { WebinarData } from "@/components/webinar/types";
 
+/** CRM tag for this page. Change this if the SureSend automation name changes. */
+export const WEBINAR_TAG = "Webinar Dec 14 AI Operator Registered";
+
 export const data: WebinarData = {
   id: "ai-operator",
   crumb: "AI Done Webinar",

@@ -1,12 +1,22 @@
-import { NextResponse } from "next/server";
+import { WEBINAR_TAG as AI_OPERATOR_TAG } from "@/app/webinar-ai-operator/data";
+import { WEBINAR_TAG as BEST_KNOWN_BRAND_TAG } from "@/app/webinar-best-known-brand/data";
+import { sendWebinarConfirmation } from "@/lib/webinar-confirmation";
+import {
+  buildWebinarPayload,
+  clientIp,
+  seatDecision,
+  validateWebinarRegistration,
+  webinarRateLimiter,
+  type WebinarRegistrationId,
+} from "@/lib/webinar-register";
+import { forwardWebinarRegistration, webhookDestinations } from "@/lib/webinar-webhook";
 import { SEAT_CAP } from "@/components/webinar/types";
+import { NextResponse } from "next/server";
 
 const TAGS = {
-  "ai-operator": "Webinar Dec 14 AI Operator Registered",
-  "best-known-brand": "Webinar Dec 14 Best Known Brand Registered",
-} as const;
-
-type WebinarId = keyof typeof TAGS;
+  "ai-operator": AI_OPERATOR_TAG,
+  "best-known-brand": BEST_KNOWN_BRAND_TAG,
+} as const satisfies Record<WebinarRegistrationId, string>;
 
 type PeopleList = {
   meta?: { total_count?: unknown; total?: unknown };
@@ -16,10 +26,14 @@ type PeopleList = {
   people?: unknown;
 };
 
+type SureSendResult =
+  | { ok: true; already: boolean }
+  | { ok: false; error: "full" | "failed" | "unknown" };
+
 function notConnected() {
   return NextResponse.json(
     { error: "not_connected", message: "Registration is not connected yet" },
-    { status: 503 }
+    { status: 503 },
   );
 }
 
@@ -56,72 +70,62 @@ function personHasTag(person: Record<string, unknown>, tag: string) {
   return person.tags.some((item) => String(item).trim().toLowerCase() === want);
 }
 
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-  }
-
-  if (String(body.company || "").trim()) {
-    return NextResponse.json({ ok: true });
-  }
-
-  const first = String(body.first || "").trim();
-  const last = String(body.last || "").trim();
-  const email = String(body.email || "").trim();
-  const phone = String(body.phone || "").trim();
-  const webinar = String(body.webinar || "").trim() as WebinarId;
-
-  if (!first || !last || !email || !email.includes("@") || !(webinar in TAGS)) {
-    return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-  }
-
-  const key = process.env.SURESEND_API_KEY;
-  if (!key) return notConnected();
-
+/**
+ * Seat count is the SureSend people total for this tag (GET /people?tag=).
+ * That total exists only when SURESEND_API_KEY is set. Webhook-only mode has
+ * no shared counter, so the cap is not enforced there.
+ * "unknown" means the count could not be read. Callers must not write anywhere
+ * in that case, so a failed count cannot bypass the cap.
+ */
+async function registerInSureSend(input: {
+  key: string;
+  first: string;
+  last: string;
+  email: string;
+  phone: string;
+  tag: string;
+}): Promise<SureSendResult> {
   const base = (process.env.SURESEND_API_BASE || "https://api.suresend.ai/api/partner").replace(/\/$/, "");
-  const tag = TAGS[webinar];
   const headers = {
-    Authorization: `Bearer ${key}`,
+    Authorization: `Bearer ${input.key}`,
     "Content-Type": "application/json",
   };
 
-  const counted = await fetch(`${base}/people?tag=${encodeURIComponent(tag)}&limit=1`, {
+  const counted = await fetch(`${base}/people?tag=${encodeURIComponent(input.tag)}&limit=1`, {
     headers,
     cache: "no-store",
   });
   const countedJson = (await counted.json().catch(() => null)) as PeopleList | null;
   const taken = counted.ok ? readCount(countedJson) : null;
-  if (taken === null) {
-    return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
-  }
 
-  if (taken >= SEAT_CAP) {
-    const lookup = await fetch(`${base}/people?email=${encodeURIComponent(email)}&limit=25`, {
+  let already = false;
+  if (taken !== null && taken >= SEAT_CAP) {
+    const lookup = await fetch(`${base}/people?email=${encodeURIComponent(input.email)}&limit=25`, {
       headers,
       cache: "no-store",
     });
     const lookupJson = (await lookup.json().catch(() => null)) as PeopleList | null;
     const people = Array.isArray(lookupJson?.people) ? lookupJson.people : [];
-    const already = people.some((item) => {
+    already = people.some((item) => {
       if (!item || typeof item !== "object") return false;
       const person = item as Record<string, unknown>;
-      return personEmails(person).includes(email.toLowerCase()) && personHasTag(person, tag);
+      return personEmails(person).includes(input.email.toLowerCase()) && personHasTag(person, input.tag);
     });
-    if (!already) {
-      return NextResponse.json({ error: "full" }, { status: 409 });
-    }
-    return NextResponse.json({ ok: true });
   }
 
+  const decision = seatDecision(taken, SEAT_CAP, already);
+  if (decision === "unknown") return { ok: false, error: "unknown" };
+  if (decision === "full") return { ok: false, error: "full" };
+  if (decision === "already") return { ok: true, already: true };
+
   const createBody: Record<string, unknown> = {
-    firstName: first,
-    lastName: last,
-    emails: [{ value: email, isPrimary: true }],
-    tags: [tag],
+    firstName: input.first,
+    lastName: input.last,
+    emails: [{ value: input.email, isPrimary: true }],
+    tags: [input.tag],
   };
-  if (phone) {
-    createBody.phones = [{ value: phone, type: "mobile", isPrimary: true }];
+  if (input.phone) {
+    createBody.phones = [{ value: input.phone, type: "mobile", isPrimary: true }];
   }
 
   const created = await fetch(`${base}/people`, {
@@ -130,18 +134,95 @@ export async function POST(request: Request) {
     body: JSON.stringify(createBody),
   });
   const createdJson = (await created.json().catch(() => ({}))) as { id?: string };
-  if (!created.ok || !createdJson.id) {
-    return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
-  }
+  if (!created.ok || !createdJson.id) return { ok: false, error: "failed" };
 
   const updated = await fetch(`${base}/people/${createdJson.id}?mergeTags=true`, {
     method: "PUT",
     headers,
-    body: JSON.stringify({ tags: [tag], mergeTags: true }),
+    body: JSON.stringify({ tags: [input.tag], mergeTags: true }),
   });
-  if (!updated.ok) {
+  if (!updated.ok) return { ok: false, error: "failed" };
+  return { ok: true, already: false };
+}
+
+export async function POST(request: Request) {
+  if (webinarRateLimiter.limit(clientIp(request))) {
+    return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const parsed = validateWebinarRegistration(body);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: "Missing fields", field: parsed.field, message: parsed.message },
+      { status: 400 },
+    );
+  }
+  if (parsed.honeypot) return NextResponse.json({ ok: true });
+
+  const webhookUrl = process.env.WEBINAR_WEBHOOK_URL;
+  const webhooks = webhookDestinations(webhookUrl);
+  const sureSendKey = process.env.SURESEND_API_KEY?.trim() || "";
+  if (!sureSendKey && webhooks.length === 0) return notConnected();
+
+  const { value } = parsed;
+  const tag = TAGS[value.webinar];
+  const payload = buildWebinarPayload(value, tag, new Date());
+
+  let sureSendOk = false;
+  if (sureSendKey) {
+    const saved = await registerInSureSend({
+      key: sureSendKey,
+      first: value.firstName,
+      last: value.lastName,
+      email: value.email,
+      phone: value.phone,
+      tag,
+    });
+    if (!saved.ok && saved.error === "full") {
+      return NextResponse.json({ error: "full" }, { status: 409 });
+    }
+    if (!saved.ok && saved.error === "unknown") {
+      console.error("webinar seat count unread", { webinar: value.webinar });
+      return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
+    }
+    if (saved.ok && saved.already) {
+      await sendWebinarConfirmation({
+        webinar: value.webinar,
+        tag,
+        email: value.email,
+        firstName: value.firstName,
+      });
+      return NextResponse.json({ ok: true });
+    }
+    sureSendOk = saved.ok;
+  }
+
+  let webhookOk = false;
+  if (webhooks.length > 0) {
+    const forwarded = await forwardWebinarRegistration(payload, {
+      webhookUrl,
+      secret: process.env.WEBINAR_WEBHOOK_SECRET,
+    });
+    webhookOk = forwarded.ok;
+    if (!webhookOk) {
+      console.error("webinar webhook rejected", {
+        webinar: value.webinar,
+        accepted: forwarded.accepted,
+        failed: forwarded.failed,
+      });
+    }
+  }
+
+  if (!sureSendOk && !webhookOk) {
     return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
   }
 
+  await sendWebinarConfirmation({
+    webinar: value.webinar,
+    tag,
+    email: value.email,
+    firstName: value.firstName,
+  });
   return NextResponse.json({ ok: true });
 }

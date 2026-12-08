@@ -1,26 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import { zoomLinkFor } from "./hosts";
+import { useEffect, useId, useState } from "react";
+import { UTM_KEYS, WEBINAR_CONSENT_TEXT, validateWebinarRegistration } from "@/lib/webinar-register";
 import type { WebinarData } from "./types";
 
 function pageUrl(data: WebinarData) {
   return `https://www.russlaggan.com${data.seo.path}`;
 }
 
-function joinLine(zoom: string, page: string) {
-  if (zoom) return `Join on Zoom: ${zoom} ${page}`;
+function joinLine(page: string) {
   return `Zoom link will be emailed after you register. ${page}`;
 }
 
-function googleHref(data: WebinarData, zoom: string) {
+function googleHref(data: WebinarData) {
   const page = pageUrl(data);
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: data.eventTitle,
     dates: `${data.calendarStart}/${data.calendarEnd}`,
-    details: `${data.subtitle} ${joinLine(zoom, page)}`,
-    location: zoom || page,
+    details: `${data.subtitle} ${joinLine(page)}`,
+    location: page,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
@@ -29,7 +28,7 @@ function icsEscape(value: string) {
   return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
 
-function icsBody(data: WebinarData, zoom: string) {
+function icsBody(data: WebinarData) {
   const page = pageUrl(data);
   const lines = [
     "BEGIN:VCALENDAR",
@@ -43,8 +42,8 @@ function icsBody(data: WebinarData, zoom: string) {
     `DTSTART:${data.calendarStart}`,
     `DTEND:${data.calendarEnd}`,
     `SUMMARY:${icsEscape(data.eventTitle)}`,
-    `DESCRIPTION:${icsEscape(`${data.subtitle} ${joinLine(zoom, page)}`)}`,
-    `LOCATION:${icsEscape(zoom || page)}`,
+    `DESCRIPTION:${icsEscape(`${data.subtitle} ${joinLine(page)}`)}`,
+    `LOCATION:${icsEscape(page)}`,
     `URL:${page}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -52,8 +51,8 @@ function icsBody(data: WebinarData, zoom: string) {
   return lines.join("\r\n");
 }
 
-function downloadIcs(data: WebinarData, zoom: string) {
-  const blob = new Blob([icsBody(data, zoom)], { type: "text/calendar;charset=utf-8" });
+function downloadIcs(data: WebinarData) {
+  const blob = new Blob([icsBody(data)], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -64,39 +63,88 @@ function downloadIcs(data: WebinarData, zoom: string) {
   URL.revokeObjectURL(url);
 }
 
+function currentTracking() {
+  const params = new URLSearchParams(window.location.search);
+  const utm = { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_term: "" };
+  for (const key of UTM_KEYS) utm[key] = params.get(key) ?? "";
+  return { utm, pageUrl: window.location.href, referrer: document.referrer };
+}
+
 export function RegisterForm({ data }: { data: WebinarData }) {
-  const zoom = zoomLinkFor(data.id);
+  const consentId = useId();
+  const [tracking, setTracking] = useState({
+    utm: { utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_term: "" },
+    pageUrl: "",
+    referrer: "",
+  });
   const [sent, setSent] = useState(false);
   const [full, setFull] = useState(false);
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
 
+  useEffect(() => {
+    setTracking(currentTracking());
+  }, []);
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     const form = event.currentTarget;
+    const live = currentTracking();
+    setTracking(live);
+    for (const key of UTM_KEYS) {
+      const input = form.elements.namedItem(key);
+      if (input instanceof HTMLInputElement) input.value = live.utm[key];
+    }
+    const pageInput = form.elements.namedItem("pageUrl");
+    const referrerInput = form.elements.namedItem("referrer");
+    if (pageInput instanceof HTMLInputElement) pageInput.value = live.pageUrl;
+    if (referrerInput instanceof HTMLInputElement) referrerInput.value = live.referrer;
+
     const body = new FormData(form);
+    const submission = {
+      first: String(body.get("first") || ""),
+      last: String(body.get("last") || ""),
+      email: String(body.get("email") || ""),
+      phone: String(body.get("phone") || ""),
+      company: String(body.get("company") || ""),
+      webinar: data.id,
+      pageUrl: live.pageUrl,
+      referrer: live.referrer,
+      utm_source: live.utm.utm_source,
+      utm_medium: live.utm.utm_medium,
+      utm_campaign: live.utm.utm_campaign,
+      utm_content: live.utm.utm_content,
+      utm_term: live.utm.utm_term,
+    };
+    const parsed = validateWebinarRegistration(submission);
+    if (!parsed.ok) {
+      setError(parsed.message);
+      return;
+    }
+
     setSending(true);
     try {
       const res = await fetch("/api/webinar-register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          first: String(body.get("first") || ""),
-          last: String(body.get("last") || ""),
-          email: String(body.get("email") || ""),
-          phone: String(body.get("phone") || ""),
-          company: String(body.get("company") || ""),
-          webinar: data.id,
-        }),
+        body: JSON.stringify(submission),
       });
-      const payload = (await res.json().catch(() => ({}))) as { error?: string; ok?: boolean };
+      const payload = (await res.json().catch(() => ({}))) as { error?: string; ok?: boolean; message?: string };
       if (payload.error === "not_connected") {
         setError("Registration is not connected yet.");
         return;
       }
       if (payload.error === "full") {
         setFull(true);
+        return;
+      }
+      if (payload.error === "rate_limited") {
+        setError("Please wait a moment and try again.");
+        return;
+      }
+      if (res.status === 400 && payload.message) {
+        setError(payload.message);
         return;
       }
       if (!res.ok || payload.ok === false) {
@@ -127,20 +175,12 @@ export function RegisterForm({ data }: { data: WebinarData }) {
       <article className="lattice-card wb-form wb-thanks">
         <h3>You're registered.</h3>
         <p>Check your email for your confirmation and the link to join.</p>
-        {zoom ? (
-          <p className="wb-cta">
-            <a className="btn" href={zoom} target="_blank" rel="noopener noreferrer">
-              Join on Zoom
-            </a>
-          </p>
-        ) : (
-          <p>Zoom link will be emailed after you register.</p>
-        )}
+        <p>Zoom link will be emailed after you register.</p>
         <div className="wb-cal">
-          <a className="btn ghost" href={googleHref(data, zoom)} target="_blank" rel="noopener noreferrer">
+          <a className="btn ghost" href={googleHref(data)} target="_blank" rel="noopener noreferrer">
             Add to Google Calendar
           </a>
-          <button className="btn ghost" type="button" onClick={() => downloadIcs(data, zoom)}>
+          <button className="btn ghost" type="button" onClick={() => downloadIcs(data)}>
             Download .ics
           </button>
         </div>
@@ -157,6 +197,11 @@ export function RegisterForm({ data }: { data: WebinarData }) {
         </label>
       </div>
       <input type="hidden" name="webinar" value={data.id} />
+      {UTM_KEYS.map((key) => (
+        <input key={key} type="hidden" name={key} value={tracking.utm[key]} readOnly />
+      ))}
+      <input type="hidden" name="pageUrl" value={tracking.pageUrl} readOnly />
+      <input type="hidden" name="referrer" value={tracking.referrer} readOnly />
       <div className="wb-row">
         <label>
           <span>
@@ -179,10 +224,13 @@ export function RegisterForm({ data }: { data: WebinarData }) {
       </label>
       <label>
         <span>
-          Phone <span className="wb-opt">(optional)</span>
+          Phone <span className="wb-req">*</span>
         </span>
-        <input type="tel" name="phone" autoComplete="tel" />
+        <input type="tel" name="phone" required autoComplete="tel" inputMode="tel" aria-describedby={consentId} />
       </label>
+      <p className="wb-under" id={consentId}>
+        {WEBINAR_CONSENT_TEXT}
+      </p>
       {error ? (
         <p className="wb-err" role="alert">
           {error}
