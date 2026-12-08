@@ -15,8 +15,8 @@ function Offer({ data }: { data: WebinarData }) {
     return (
       <article className="lattice-card wb-offer">
         <p className="label">AI Done</p>
-        <h3>Want AI that actually works for your business?</h3>
-        <p>AI Done is a done-for-you AI setup for real estate agents and local business owners, built by Russ and Brett.</p>
+        <h3>Want it set up for your business?</h3>
+        <p>AI Done is Russ and Brett setting up AI for real estate agents and local business owners, so you don't have to learn the tools.</p>
         <p className="wb-cta">
           <a className="btn" href="#contact" data-interest="AI Done">
             Ask about AI Done
@@ -29,7 +29,7 @@ function Offer({ data }: { data: WebinarData }) {
   return (
     <article className="lattice-card wb-offer">
       <h3>Best Known Brand</h3>
-      <p>We make your business the best known brand in your local market, so prospects come to you. We only take one client per market.</p>
+      <p>We make your business the one people find in your local market. We only take one client per market.</p>
       <p className="wb-cta">
         <a className="btn" href="#contact">
           Ask about Best Known Brand
@@ -138,7 +138,7 @@ export function WebinarPage({ data }: { data: WebinarData }) {
         <RegisterForm data={data} />
         <Bridge data={data} />
 
-        <p className="wb-note">Free to attend. Nothing in this training is a promise of income or results.</p>
+        <p className="wb-note">Free to attend. Nothing in this session is a promise of income or results.</p>
       </div>
     </div>
   );

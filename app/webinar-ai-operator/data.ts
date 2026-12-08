@@ -10,20 +10,20 @@ export const data: WebinarData = {
   titleEm: "Problems",
   titleTail: " People Bump Into With AI",
   subtitle:
-    "Hosted by Russ Laggan and co-led by Brett K Moore. You don't need another AI class. You need AI that actually works for your business. No prompts. No training. 45 minutes.",
+    "Hosted by Russ Laggan and co-led by Brett K Moore. You don't need another AI class. You need AI that actually works for your business. We set it up for you. You just use it. It's 45 minutes.",
   positioning:
-    "Most people don't have an AI problem. They have a recipe problem. They open ChatGPT, write one thing, get something kinda okay, and go back to doing it the old way. No system. Nothing that repeats. Nothing that saves real time. On Monday, December 14 at 1 PM Eastern, Russ Laggan and Brett K Moore are walking through the 10 problems agents and local business owners bump into with AI. What they look like, what they're costing you, and the fact that they can be fixed. No prompts. No training.",
+    "Most people don't have an AI problem. They don't have a system. They open ChatGPT, write one thing, get something kinda okay, and go back to doing it the old way. Nothing repeats. Nothing saves real time. On Monday, December 14 at 1 PM Eastern, Russ Laggan and Brett K Moore walk through the 10 problems agents and local business owners bump into with AI: what they look like, what they cost, and that we fix them. We set it up for you. You just use it.",
   learn: [
-    "Dabbling with no recipe",
-    "Using AI like an advanced Google search",
-    "Content that sounds like everyone else",
-    "No time to learn the tools",
-    "Too many tools, too many subscriptions",
-    "AI doesn't know your business or your voice",
-    "Privacy and data worries",
-    "Follow-up and lead response gaps",
-    "Nothing talks to your CRM or calendar",
-    "Starting over every single chat",
+    "You try it once in a while, with no system, so it never saves you time.",
+    "You use it like a smarter search, then go back to the old way.",
+    "What it writes sounds like everyone else.",
+    "You don't have time to learn the tools.",
+    "You're paying for too many tools, and none of them run the work.",
+    "It doesn't know your business, or how you sound.",
+    "You're not sure where client data goes once you paste it in.",
+    "Follow-up still depends on you remembering, so leads sit.",
+    "Nothing connects to your CRM or your calendar.",
+    "Every chat starts over, so you explain the business again.",
   ],
   when: "Monday, December 14, 2026. About 45 minutes. We start on time.",
   times: [
@@ -34,7 +34,7 @@ export const data: WebinarData = {
   ],
   bridge: {
     heading: "Stay for 2 PM: Best Known Brand",
-    body: "Webinar 1 fixes how you work. Webinar 2 fixes how you get found. At 2 o'clock, Brett and I are back, and we're talking about the other half. How you get found.",
+    body: "The 1 PM hour is the problems in how you work. At 2, Brett and I are back on the problems in how you get found.",
     href: "/webinar-best-known-brand",
     cta: "Save my seat for 2 PM",
     button: true,
@@ -45,7 +45,7 @@ export const data: WebinarData = {
   seo: {
     title: "Free AI Done Webinar, December 14 | Russ Laggan",
     description:
-      "A free live webinar with Russ Laggan and Brett K Moore on Monday, December 14 at 1:00 PM Eastern, on the 10 problems agents and local business owners bump into with AI. No prompts. No training.",
+      "A free live webinar with Russ Laggan and Brett K Moore on Monday, December 14 at 1:00 PM Eastern, on the 10 problems agents and local business owners bump into with AI. We set it up for you. You just use it.",
     path: "/webinar-ai-operator",
     crumbName: "AI Done Webinar",
     startDate: "2026-12-14T13:00:00-05:00",
