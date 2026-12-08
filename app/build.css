@@ -470,6 +470,10 @@ button, input, select, textarea { font: inherit; }
   }
   .nav-links a:not(.btn)::after { display: none; }
   .nav-links a.btn { margin-top: 14px; }
+  .nav-links.open {
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+  }
   .hero-grid, .book-row, .cards, .cards.two, .cols, .maker-grid { grid-template-columns: 1fr; }
   .book-cover { width: min(100%, 240px); }
   .hero { padding: 28px 0 24px; }
@@ -503,6 +507,143 @@ button, input, select, textarea { font: inherit; }
 .hue-coach .price-toggle button.on { background: var(--hue); color: #fff; }
 .big { position:relative; font-size:64px; letter-spacing:-.04em; margin:18px 0 0; font-weight:650; }
 @media (max-width: 860px) { .offer-shell { flex-direction:column; } .offer-list { grid-template-columns:1fr; } }
+
+.nav-drop { position: relative; }
+.nav-drop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 6px;
+  border: 0;
+  background: transparent;
+  color: #3f3f46;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: inherit;
+  cursor: pointer;
+  position: relative;
+}
+.nav-drop-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #3a62a8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.18s ease;
+}
+.nav-drop-btn:hover,
+.nav-drop.open .nav-drop-btn { color: #18181b; }
+.nav-drop-btn:hover::after,
+.nav-drop.open .nav-drop-btn::after { transform: scaleX(1); }
+.nav-chev {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.nav-drop.open .nav-chev { margin-top: 2px; transform: rotate(225deg); }
+.nav-drop-panel {
+  display: none;
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 180px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+.nav-drop.align-end .nav-drop-panel {
+  left: auto;
+  right: 0;
+  min-width: 280px;
+}
+.nav-drop.open .nav-drop-panel { display: block; }
+.nav-links .nav-drop-panel a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+.nav-links .nav-drop-panel a::after { display: none; }
+.nav-links .nav-drop-panel a:hover { background: #f4f4f5; color: #18181b; }
+.nav-drop-btn:focus-visible,
+.nav-links .nav-drop-panel a:focus-visible {
+  outline: 2px solid #3a62a8;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-drop::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 16px;
+  }
+  .nav-drop:hover .nav-drop-panel,
+  .nav-drop:focus-within .nav-drop-panel { display: block; }
+  .nav-drop:hover .nav-drop-btn::after,
+  .nav-drop:focus-within .nav-drop-btn::after { transform: scaleX(1); }
+}
+
+@media (max-width: 860px) {
+  .nav-drop { border-bottom: 1px solid var(--line); }
+  .nav-drop-btn {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    font-size: 17px;
+    text-align: left;
+  }
+  .nav-drop-btn::after { display: none; }
+  .nav-drop-panel,
+  .nav-drop.open .nav-drop-panel,
+  .nav-drop:hover .nav-drop-panel,
+  .nav-drop:focus-within .nav-drop-panel {
+    display: none;
+    position: static;
+    min-width: 0;
+    padding: 0 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .nav-drop.open .nav-drop-panel { display: block; }
+  .nav-links .nav-drop-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 0 12px 14px;
+    border-radius: 0;
+    border-bottom: 0;
+    white-space: normal;
+    font-size: 17px;
+  }
+  .nav-links .nav-drop-panel a:hover { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop-btn::after { transition: none; }
+}
 
 .book-row {
   display: grid;
