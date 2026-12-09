@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { sendWebinarConfirmation } from "./webinar-confirmation.ts";
 import {
   WEBINAR_CONSENT_TEXT,
   WEBINAR_PAYLOAD_KEYS,
@@ -57,10 +56,10 @@ test("consent copy lives in one constant and the existing form uses it", () => {
   assert.equal(form.includes("zoomLinkFor"), false);
   assert.equal(form.includes("zoom.us"), false);
   assert.equal(form.includes("Join on Zoom"), false);
-  assert.equal(form.includes("Check your email for your confirmation and the link to join."), true);
+  assert.equal(form.includes("A confirmation email is on the way, with the link to join."), true);
 });
 
-test("each page owns its CRM tag and the route keeps SureSend", () => {
+test("each page owns its CRM tag and registration still logs to the webhook", () => {
   const ai = read("../app/webinar-ai-operator/data.ts");
   const brand = read("../app/webinar-best-known-brand/data.ts");
   assert.equal(ai.includes('export const WEBINAR_TAG = "Webinar Dec 14 AI Operator Registered"'), true);
@@ -69,19 +68,20 @@ test("each page owns its CRM tag and the route keeps SureSend", () => {
   assert.equal(brand.split("Webinar Dec 14 Best Known Brand Registered").length - 1, 1);
 
   const route = read("../app/api/webinar-register/route.ts");
-  assert.equal(route.includes("SURESEND_API_KEY"), true);
-  assert.equal(route.includes("https://api.suresend.ai/api/partner"), true);
+  assert.equal(route.includes("SURESEND"), false);
+  assert.equal(route.includes("suresend"), false);
   assert.equal(route.includes("WEBINAR_WEBHOOK_URL"), true);
   assert.equal(route.includes("WEBINAR_WEBHOOK_SECRET"), true);
-  assert.equal(route.includes("SEAT_CAP"), true);
   assert.equal(route.includes("sendWebinarConfirmation"), true);
+  assert.equal(/try\s*\{[\s\S]*sendWebinarConfirmation[\s\S]*\}\s*catch/.test(route), true);
   assert.equal(route.includes("Registration is not connected yet"), true);
   assert.equal(route.includes("Webinar Dec 14 AI Operator Registered"), false);
   assert.equal(route.includes("Webinar Dec 14 Best Known Brand Registered"), false);
 
-  const stub = read("./webinar-confirmation.ts");
-  assert.equal(stub.includes("resend"), false);
-  assert.equal(read("../package.json").includes('"resend"'), false);
+  const hook = read("./webinar-confirmation.ts");
+  assert.equal(hook.includes('from "./webinar-events"'), true);
+  assert.equal(read("./webinar-events.ts").includes('from "resend"'), true);
+  assert.equal(read("../package.json").includes('"resend"'), true);
 });
 
 test("validation requires both webinars, a real email, and a plausible phone", () => {
@@ -219,13 +219,4 @@ test("rate limit is per IP", () => {
     headers: { "x-forwarded-for": "198.51.100.20, 10.0.0.1" },
   });
   assert.equal(clientIp(request), "198.51.100.20");
-});
-
-test("the confirmation hook does not send mail", async () => {
-  await sendWebinarConfirmation({
-    webinar: "ai-operator",
-    tag: "Webinar Dec 14 AI Operator Registered",
-    email: "ada@example.com",
-    firstName: "Ada",
-  });
 });

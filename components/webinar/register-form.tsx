@@ -174,7 +174,7 @@ export function RegisterForm({ data }: { data: WebinarData }) {
     return (
       <article className="lattice-card wb-form wb-thanks">
         <h3>You're registered.</h3>
-        <p>Check your email for your confirmation and the link to join.</p>
+        <p>A confirmation email is on the way, with the link to join.</p>
         <div className="wb-cal">
           <a className="btn ghost" href={googleHref(data)} target="_blank" rel="noopener noreferrer">
             Add to Google Calendar
