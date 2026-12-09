@@ -1,6 +1,6 @@
 import { hosts } from "./hosts";
 import { RegisterForm } from "./register-form";
-import { SEAT_CAP, type WebinarData } from "./types";
+import type { WebinarData } from "./types";
 
 function CheckIcon() {
   return (
@@ -16,7 +16,7 @@ function Offer({ data }: { data: WebinarData }) {
       <article className="lattice-card wb-offer">
         <p className="label">AI Done</p>
         <h3>Want it set up for your business?</h3>
-        <p>AI Done is Russ and Brett setting up AI for real estate agents and local business owners, so you don't have to learn the tools.</p>
+        <p>AI Done is Russ and Brett setting up AI for real estate agents and local business owners, so you don't have to learn the tools. We'll tell you about it at the end of the webinar.</p>
         <p className="wb-cta">
           <a className="btn" href="#contact" data-interest="AI Done">
             Ask about AI Done
@@ -29,7 +29,7 @@ function Offer({ data }: { data: WebinarData }) {
   return (
     <article className="lattice-card wb-offer">
       <h3>Best Known Brand</h3>
-      <p>We make your business the one people find in your local market. We only take one client per market.</p>
+      <p>We make your business the one people find in your local market. We only take one client per market. We'll tell you about it at the end of the webinar.</p>
       <p className="wb-cta">
         <a className="btn" href="#contact">
           Ask about Best Known Brand
@@ -77,7 +77,7 @@ export function WebinarPage({ data }: { data: WebinarData }) {
             {data.titleTail}
           </h1>
           <p className="lede">{data.subtitle}</p>
-          <p className="wb-seats wb-seats-hero">Limited to {SEAT_CAP} seats</p>
+          <p className="lede">{data.heroLine}</p>
         </div>
       </section>
       <div className="wrap wb-main">
@@ -86,7 +86,6 @@ export function WebinarPage({ data }: { data: WebinarData }) {
           <a className="btn" href="#register">
             Save my seat
           </a>
-          <span className="wb-seats">Limited to {SEAT_CAP} seats</span>
         </p>
 
         <h2>Your hosts</h2>
@@ -134,11 +133,10 @@ export function WebinarPage({ data }: { data: WebinarData }) {
         </p>
 
         <h2 id="register">Register</h2>
-        <p className="wb-seats">Limited to {SEAT_CAP} seats</p>
         <RegisterForm data={data} />
         <Bridge data={data} />
 
-        <p className="wb-note">Free to attend. Nothing in this session is a promise of income or results.</p>
+        <p className="wb-note">{data.note}</p>
       </div>
     </div>
   );

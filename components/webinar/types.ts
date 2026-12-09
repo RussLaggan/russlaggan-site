@@ -22,10 +22,12 @@ export type WebinarData = {
   titleEm: string;
   titleTail: string;
   subtitle: string;
+  heroLine: string;
   positioning: string;
   learn: string[];
   when: string;
   times: TimeZone[];
+  note: string;
   bridge: WebinarBridge;
   eventTitle: string;
   calendarStart: string;
