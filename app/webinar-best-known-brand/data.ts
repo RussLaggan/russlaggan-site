@@ -11,6 +11,8 @@ export const data: WebinarData = {
   titleTail: " in Their Own Market",
   subtitle:
     "Hosted by Russ Laggan and co-led by Brett K Moore. Being good at what you do isn't enough anymore. You have to be the one people find. 45 minutes on why that isn't happening, and what it's costing you.",
+  heroLine:
+    "It's free and useful, and yes, we'll tell you about what we sell at the end: Best Known Brand.",
   positioning:
     "Your next client is asking ChatGPT, Grok, and Google who to hire. Those tools name a few people. If you're not one of them, you never even knew you lost the deal. On Monday, December 14 at 2 PM Eastern, Russ Laggan and Brett K Moore cover the 10 problems that keep agents and local businesses from being found in their own market.",
   learn: [
@@ -32,9 +34,10 @@ export const data: WebinarData = {
     { zone: "Mountain / Arizona", time: "12:00 pm" },
     { zone: "Pacific", time: "11:00 am" },
   ],
+  note: "Free to attend. At the end, we'll tell you about Best Known Brand, the done-for-you service we sell. Nothing in this session is a promise of income or results.",
   bridge: {
-    heading: "Missed the 1 PM AI Done session?",
-    body: "The 1 PM hour is the problems in how you work. This one is the problems in how you get found. Same afternoon, back to back.",
+    heading: "Want the 1 PM AI Done session too?",
+    body: "The 1 PM hour is the problems in how you work. This one is the problems in how you get found. Same afternoon, back to back. Both are free.",
     href: "/webinar-ai-operator",
     cta: "See the AI Done webinar",
     button: false,
