@@ -44,8 +44,8 @@ function Items({ items }: { items: string[] }) {
 }
 
 const SITE_PHOTO = {
-  src: "/images/russ-whiteboard.webp",
-  alt: "Russ Laggan at the whiteboard",
+  src: "/images/russ-ai-done-pointing.webp",
+  alt: "Russ Laggan smiling and pointing at the camera",
 };
 
 const VIDEO_ALT: Record<string, string> = {
