@@ -4,145 +4,25 @@ import { sendWebinarConfirmation } from "@/lib/webinar-confirmation";
 import {
   buildWebinarPayload,
   clientIp,
-  seatDecision,
   validateWebinarRegistration,
   webinarRateLimiter,
   type WebinarRegistrationId,
 } from "@/lib/webinar-register";
 import { forwardWebinarRegistration, webhookDestinations } from "@/lib/webinar-webhook";
-import { SEAT_CAP } from "@/components/webinar/types";
 import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
 
 const TAGS = {
   "ai-operator": AI_OPERATOR_TAG,
   "best-known-brand": BEST_KNOWN_BRAND_TAG,
 } as const satisfies Record<WebinarRegistrationId, string>;
 
-type PeopleList = {
-  meta?: { total_count?: unknown; total?: unknown };
-  _metadata?: { total?: unknown; total_count?: unknown };
-  total_count?: unknown;
-  total?: unknown;
-  people?: unknown;
-};
-
-type SureSendResult =
-  | { ok: true; already: boolean }
-  | { ok: false; error: "full" | "failed" | "unknown" };
-
 function notConnected() {
   return NextResponse.json(
     { error: "not_connected", message: "Registration is not connected yet" },
     { status: 503 },
   );
-}
-
-function readCount(json: PeopleList | null) {
-  const raw =
-    json?.meta?.total_count ??
-    json?.meta?.total ??
-    json?._metadata?.total_count ??
-    json?._metadata?.total ??
-    json?.total_count ??
-    json?.total;
-  if (typeof raw === "number" && Number.isFinite(raw)) return raw;
-  if (typeof raw === "string" && raw.trim() !== "" && Number.isFinite(Number(raw))) return Number(raw);
-  return null;
-}
-
-function personEmails(person: Record<string, unknown>) {
-  const found: string[] = [];
-  if (typeof person.email === "string") found.push(person.email);
-  if (Array.isArray(person.emails)) {
-    for (const item of person.emails) {
-      if (typeof item === "string") found.push(item);
-      else if (item && typeof item === "object" && typeof (item as { value?: unknown }).value === "string") {
-        found.push((item as { value: string }).value);
-      }
-    }
-  }
-  return found.map((value) => value.trim().toLowerCase());
-}
-
-function personHasTag(person: Record<string, unknown>, tag: string) {
-  if (!Array.isArray(person.tags)) return false;
-  const want = tag.toLowerCase();
-  return person.tags.some((item) => String(item).trim().toLowerCase() === want);
-}
-
-/**
- * Seat count is the SureSend people total for this tag (GET /people?tag=).
- * That total exists only when SURESEND_API_KEY is set. Webhook-only mode has
- * no shared counter, so the cap is not enforced there.
- * "unknown" means the count could not be read. Callers must not write anywhere
- * in that case, so a failed count cannot bypass the cap.
- */
-async function registerInSureSend(input: {
-  key: string;
-  first: string;
-  last: string;
-  email: string;
-  phone: string;
-  tag: string;
-}): Promise<SureSendResult> {
-  const base = (process.env.SURESEND_API_BASE || "https://api.suresend.ai/api/partner").replace(/\/$/, "");
-  const headers = {
-    Authorization: `Bearer ${input.key}`,
-    "Content-Type": "application/json",
-  };
-
-  const counted = await fetch(`${base}/people?tag=${encodeURIComponent(input.tag)}&limit=1`, {
-    headers,
-    cache: "no-store",
-  });
-  const countedJson = (await counted.json().catch(() => null)) as PeopleList | null;
-  const taken = counted.ok ? readCount(countedJson) : null;
-
-  let already = false;
-  if (taken !== null && taken >= SEAT_CAP) {
-    const lookup = await fetch(`${base}/people?email=${encodeURIComponent(input.email)}&limit=25`, {
-      headers,
-      cache: "no-store",
-    });
-    const lookupJson = (await lookup.json().catch(() => null)) as PeopleList | null;
-    const people = Array.isArray(lookupJson?.people) ? lookupJson.people : [];
-    already = people.some((item) => {
-      if (!item || typeof item !== "object") return false;
-      const person = item as Record<string, unknown>;
-      return personEmails(person).includes(input.email.toLowerCase()) && personHasTag(person, input.tag);
-    });
-  }
-
-  const decision = seatDecision(taken, SEAT_CAP, already);
-  if (decision === "unknown") return { ok: false, error: "unknown" };
-  if (decision === "full") return { ok: false, error: "full" };
-  if (decision === "already") return { ok: true, already: true };
-
-  const createBody: Record<string, unknown> = {
-    firstName: input.first,
-    lastName: input.last,
-    emails: [{ value: input.email, isPrimary: true }],
-    tags: [input.tag],
-  };
-  if (input.phone) {
-    createBody.phones = [{ value: input.phone, type: "mobile", isPrimary: true }];
-  }
-
-  const created = await fetch(`${base}/people`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(createBody),
-  });
-  const createdJson = (await created.json().catch(() => ({}))) as { id?: string };
-  if (!created.ok || !createdJson.id) return { ok: false, error: "failed" };
-
-  const updated = await fetch(`${base}/people/${createdJson.id}?mergeTags=true`, {
-    method: "PUT",
-    headers,
-    body: JSON.stringify({ tags: [input.tag], mergeTags: true }),
-  });
-  if (!updated.ok) return { ok: false, error: "failed" };
-  return { ok: true, already: false };
 }
 
 export async function POST(request: Request) {
@@ -162,67 +42,34 @@ export async function POST(request: Request) {
 
   const webhookUrl = process.env.WEBINAR_WEBHOOK_URL;
   const webhooks = webhookDestinations(webhookUrl);
-  const sureSendKey = process.env.SURESEND_API_KEY?.trim() || "";
-  if (!sureSendKey && webhooks.length === 0) return notConnected();
+  if (webhooks.length === 0) return notConnected();
 
   const { value } = parsed;
   const tag = TAGS[value.webinar];
   const payload = buildWebinarPayload(value, tag, new Date());
-
-  let sureSendOk = false;
-  if (sureSendKey) {
-    const saved = await registerInSureSend({
-      key: sureSendKey,
-      first: value.firstName,
-      last: value.lastName,
-      email: value.email,
-      phone: value.phone,
-      tag,
+  const forwarded = await forwardWebinarRegistration(payload, {
+    webhookUrl,
+    secret: process.env.WEBINAR_WEBHOOK_SECRET,
+  });
+  if (!forwarded.ok) {
+    console.error("webinar webhook rejected", {
+      webinar: value.webinar,
+      accepted: forwarded.accepted,
+      failed: forwarded.failed,
     });
-    if (!saved.ok && saved.error === "full") {
-      return NextResponse.json({ error: "full" }, { status: 409 });
-    }
-    if (!saved.ok && saved.error === "unknown") {
-      console.error("webinar seat count unread", { webinar: value.webinar });
-      return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
-    }
-    if (saved.ok && saved.already) {
-      await sendWebinarConfirmation({
-        webinar: value.webinar,
-        tag,
-        email: value.email,
-        firstName: value.firstName,
-      });
-      return NextResponse.json({ ok: true });
-    }
-    sureSendOk = saved.ok;
-  }
-
-  let webhookOk = false;
-  if (webhooks.length > 0) {
-    const forwarded = await forwardWebinarRegistration(payload, {
-      webhookUrl,
-      secret: process.env.WEBINAR_WEBHOOK_SECRET,
-    });
-    webhookOk = forwarded.ok;
-    if (!webhookOk) {
-      console.error("webinar webhook rejected", {
-        webinar: value.webinar,
-        accepted: forwarded.accepted,
-        failed: forwarded.failed,
-      });
-    }
-  }
-
-  if (!sureSendOk && !webhookOk) {
     return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
   }
 
-  await sendWebinarConfirmation({
-    webinar: value.webinar,
-    tag,
-    email: value.email,
-    firstName: value.firstName,
-  });
+  try {
+    await sendWebinarConfirmation({
+      webinar: value.webinar,
+      email: value.email,
+      firstName: value.firstName,
+      origin: new URL(request.url).origin,
+    });
+  } catch {
+    console.warn("webinar email failed", { webinar: value.webinar, reason: "exception" });
+  }
+
   return NextResponse.json({ ok: true });
 }

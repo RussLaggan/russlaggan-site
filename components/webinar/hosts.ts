@@ -1,7 +1,8 @@
 import type { WebinarId } from "./types";
 
-export const ZOOM_LINK_AI_DONE = ""; // ZOOM LINK PLACEHOLDER: waiting on Russ
-export const ZOOM_LINK_BEST_KNOWN_BRAND = ""; // ZOOM LINK PLACEHOLDER: waiting on Russ
+// Join links are emailed from lib/webinar-events.ts. This page does not show them.
+export const ZOOM_LINK_AI_DONE = "";
+export const ZOOM_LINK_BEST_KNOWN_BRAND = "";
 
 const ZOOM_LINKS: Record<WebinarId, string> = {
   "ai-operator": ZOOM_LINK_AI_DONE,

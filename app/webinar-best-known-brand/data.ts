@@ -1,6 +1,6 @@
 import type { WebinarData } from "@/components/webinar/types";
 
-/** CRM tag for this page. Change this if the SureSend automation name changes. */
+/** Tag stored with this registration and sent to the signup log. */
 export const WEBINAR_TAG = "Webinar Dec 14 Best Known Brand Registered";
 
 export const data: WebinarData = {

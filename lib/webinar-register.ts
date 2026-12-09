@@ -203,9 +203,8 @@ export function buildWebinarPayload(value: CleanRegistration, tag: string, submi
 }
 
 /**
- * The 100-seat cap is this decision applied to a SureSend tag count.
- * `taken` is null when that count could not be read.
- * There is no other counter. Without SureSend, callers do not have a `taken`.
+ * Decision for a counted seat list. Registration no longer has a counter,
+ * so the route does not call this. `taken` is null when a count cannot be read.
  */
 export function seatDecision(
   taken: number | null,
