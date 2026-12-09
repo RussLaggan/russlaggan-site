@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { PageView } from "./view";
 
+/** Refresh so the December 14 banner drops after the 2 PM Eastern session ends. */
+export const revalidate = 600;
+
 export const metadata: Metadata = {
   title: "Russ Laggan | Speaker, author, coach",
   description: "Russ Laggan is a speaker, author, coach, and consultant. Stop chasing. Start attracting.",
