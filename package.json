@@ -5,7 +5,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "test": "node --test lib/ai-done-partnership.test.ts lib/ai-done-founder.test.ts lib/sale-page.test.ts lib/webinar-register.test.ts lib/webinar-banner.test.ts"
+    "test": "node --test lib/ai-done-partnership.test.ts lib/ai-done-founder.test.ts lib/sale-page.test.ts lib/webinar-register.test.ts lib/webinar-banner.test.ts lib/ghl.test.ts"
   },
   "dependencies": {
     "next": "^16.1.6",
