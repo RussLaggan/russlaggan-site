@@ -1,5 +1,6 @@
 import { WEBINAR_TAG as AI_OPERATOR_TAG } from "@/app/webinar-ai-operator/data";
 import { WEBINAR_TAG as BEST_KNOWN_BRAND_TAG } from "@/app/webinar-best-known-brand/data";
+import { ghlConfig, syncWebinarRegistrationToGhl } from "@/lib/ghl";
 import { sendWebinarConfirmation } from "@/lib/webinar-confirmation";
 import {
   buildWebinarPayload,
@@ -7,6 +8,7 @@ import {
   seatDecision,
   validateWebinarRegistration,
   webinarRateLimiter,
+  type WebinarPayload,
   type WebinarRegistrationId,
 } from "@/lib/webinar-register";
 import { forwardWebinarRegistration, webhookDestinations } from "@/lib/webinar-webhook";
@@ -145,6 +147,22 @@ async function registerInSureSend(input: {
   return { ok: true, already: false };
 }
 
+/**
+ * Mirror the registration into GoHighLevel. Returns true only when the contact
+ * was saved and tagged. Skips quietly (false) with no GHL token. A failure is
+ * logged inside lib/ghl.ts and must never fail the visitor's registration
+ * while another destination (SureSend or the Sheet webhook) accepted it.
+ */
+async function syncGhl(payload: WebinarPayload): Promise<boolean> {
+  try {
+    const result = await syncWebinarRegistrationToGhl(payload);
+    return result.ok;
+  } catch {
+    console.error("webinar ghl sync crashed", { webinar: payload.webinar });
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   if (webinarRateLimiter.limit(clientIp(request))) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
@@ -163,7 +181,8 @@ export async function POST(request: Request) {
   const webhookUrl = process.env.WEBINAR_WEBHOOK_URL;
   const webhooks = webhookDestinations(webhookUrl);
   const sureSendKey = process.env.SURESEND_API_KEY?.trim() || "";
-  if (!sureSendKey && webhooks.length === 0) return notConnected();
+  const ghlEnabled = ghlConfig() !== null;
+  if (!sureSendKey && webhooks.length === 0 && !ghlEnabled) return notConnected();
 
   const { value } = parsed;
   const tag = TAGS[value.webinar];
@@ -187,6 +206,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
     }
     if (saved.ok && saved.already) {
+      // Re-sync so a missing GHL contact or tag is repaired. Never blocks success.
+      await syncGhl(payload);
       await sendWebinarConfirmation({
         webinar: value.webinar,
         tag,
@@ -197,6 +218,9 @@ export async function POST(request: Request) {
     }
     sureSendOk = saved.ok;
   }
+
+  // GHL runs beside the Sheet webhook. Its tags start the reminder workflows.
+  const ghlPromise = syncGhl(payload);
 
   let webhookOk = false;
   if (webhooks.length > 0) {
@@ -214,7 +238,9 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!sureSendOk && !webhookOk) {
+  const ghlOk = await ghlPromise;
+
+  if (!sureSendOk && !webhookOk && !ghlOk) {
     return NextResponse.json({ error: "Registration did not save" }, { status: 502 });
   }
 
