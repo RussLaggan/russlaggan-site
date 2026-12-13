@@ -8,10 +8,11 @@ export function YouTube({ id, title, alt = "" }: { id: string; title: string; al
     return (
       <div className="video-frame" style={{ borderRadius: 16 }}>
         <iframe
-          src={`https://www.youtube.com/embed/${id}?rel=0&autoplay=1`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
     );
@@ -24,7 +25,7 @@ export function YouTube({ id, title, alt = "" }: { id: string; title: string; al
       onClick={() => setPlay(true)}
       aria-label={`Play ${title}`}
     >
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={alt} />
+      <img src={`/images/yt/${id}.jpg`} alt={alt} />
       <span className="play" />
     </button>
   );
