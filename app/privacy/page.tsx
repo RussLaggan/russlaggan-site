@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <LegalPage title="Privacy Policy">
       <p>
-        This Privacy Policy explains how Russ Laggan (&ldquo;we,&rdquo; &ldquo;us&rdquo;) collects, uses, shares and protects personal information when you
-        visit russlaggan.com (the &ldquo;Site&rdquo;), register for a webinar, send us a message, or buy from us. Questions or requests: email{" "}
+        russlaggan.com (the &ldquo;Site&rdquo;) is operated by Laggan Holdings LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;). This Privacy Policy explains how we
+        collect, use, share and protect personal information when you visit the Site, register for a webinar, send us a message, or buy from us. Questions or requests: email{" "}
         <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
       </p>
 
@@ -127,7 +127,7 @@ export default function Page() {
 
       <h2>Contact</h2>
       <p>
-        Russ Laggan, <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
+        Laggan Holdings LLC, <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
       </p>
     </LegalPage>
   );

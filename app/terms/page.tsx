@@ -11,8 +11,8 @@ export default function Page() {
   return (
     <LegalPage title="Terms of Service">
       <p>
-        These Terms of Service (&ldquo;Terms&rdquo;) apply to your use of russlaggan.com (the &ldquo;Site&rdquo;) and to webinars, coaching, consulting, training and
-        other programs offered through it by Russ Laggan (&ldquo;we,&rdquo; &ldquo;us&rdquo;). By using the Site you agree to these Terms. If you do not agree, please do
+        russlaggan.com (the &ldquo;Site&rdquo;) is operated by Laggan Holdings LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;). These Terms of Service
+        (&ldquo;Terms&rdquo;) apply to your use of the Site and to webinars, coaching, consulting, training and other programs offered through it. By using the Site you agree to these Terms. If you do not agree, please do
         not use the Site.
       </p>
 
