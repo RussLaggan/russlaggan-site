@@ -32,7 +32,7 @@ const offerSchema = {
       price: "2500",
       priceCurrency: "USD",
       url,
-      description: "$2,500 setup today, then AI Operator at $500 a month for 12 months starting next month.",
+      description: "$2,500 setup today, then AI Operator at $497 a month for 12 months starting next month.",
     },
     {
       "@type": "Offer",
@@ -45,11 +45,11 @@ const offerSchema = {
     {
       "@type": "Offer",
       name: "Operator Elite",
-      price: "1000",
+      price: "997",
       priceCurrency: "USD",
       url,
       description:
-        "$1,000 a month, all-in, by application. No separate setup fee. The $500 a month AI Operator fee is not added on top. There is no self-serve checkout.",
+        "$997 a month, all-in, by application. No separate setup fee. The $497 a month AI Operator fee is not added on top. There is no self-serve checkout.",
     },
   ],
 };

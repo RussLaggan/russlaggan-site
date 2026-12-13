@@ -119,11 +119,11 @@ test("shared copy has one subtitle, no em dash, and no retired monthly offer", (
   assert.equal(CHECKOUT_COPY.partnership.description, "AI Done Partnership setup fee");
   assert.equal(
     BUILDOUT.trackOption,
-    "Add AI Operator: $500/month starting next month. Month to month, cancel anytime.",
+    "Add AI Operator: $497/month starting next month. Month to month, cancel anytime.",
   );
   assert.deepEqual(BUILDOUT_PROVIDE, [
     ...PROVIDE,
-    "Optional AI Operator ($500/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
+    "Optional AI Operator ($497/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
   ]);
   assert.equal(PROVIDE.some((item) => item.includes("AI Done Track")), false);
   assert.equal(copy.includes("Ask about AI Done Track"), false);

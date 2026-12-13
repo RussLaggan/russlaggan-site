@@ -9,14 +9,6 @@ export function NeedsRussOk() {
       <h2 className={anton.className}>{NEEDS_RUSS_OK.label}</h2>
       <p>{NEEDS_RUSS_OK.intro}</p>
 
-      <h3>{NEEDS_RUSS_OK.stripeTitle}</h3>
-      <p>{NEEDS_RUSS_OK.stripeIntro}</p>
-      <ul>
-        {NEEDS_RUSS_OK.stripe.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-
       <h3>{NEEDS_RUSS_OK.capsTitle}</h3>
       <ul>
         {NEEDS_RUSS_OK.caps.map((item) => (

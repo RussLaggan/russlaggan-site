@@ -3,9 +3,8 @@
  * Voice is "we". No em dashes.
  * SUBTITLE is the only subtitle. Names, photos, and biographies stay in the site file that renders this copy.
  *
- * AI Operator is presented at $500 a month. Stripe checkout still bills the live
- * $497 prices. Checkout submit text and the thank-you stay on $497 so they match
- * the charge. The preview notes call out that gap.
+ * AI Operator is $497 a month, the same amount Stripe bills.
+ * Operator Elite is $997 a month, all-in, and has no checkout.
  */
 
 export const SUBTITLE =
@@ -14,7 +13,7 @@ export const SUBTITLE =
 export const PAGE = {
   title: "AI Done: 1-Month Buildout",
   description:
-    "AI Done: 12-Month Partnership is a $2,500 setup today, then AI Operator at $500 a month for 12 months starting next month. Or choose the 1-month buildout for $4,500, paid once. After a buildout, AI Operator is an optional $500 a month, month to month. Operator Elite is $1,000 a month, all-in, by application.",
+    "AI Done: 12-Month Partnership is a $2,500 setup today, then AI Operator at $497 a month for 12 months starting next month. Or choose the 1-month buildout for $4,500, paid once. After a buildout, AI Operator is an optional $497 a month, month to month. Operator Elite is $997 a month, all-in, by application.",
 };
 
 export const HERO = {
@@ -30,7 +29,7 @@ export const OPTIONS = {
   label: "How you start",
   title: "A year together, or one month.",
   intro:
-    "We start with the AI you already use and get it set up right, then add the Grok and Claude workflows we use in our own business. The 12-month partnership is the one we recommend. The 1-month buildout is a single payment if you want the setup only. After a buildout, AI Operator is optional at $500 a month. If you want the work done for you, Operator Elite is $1,000 a month, all-in, by application. The $500 a month AI Operator fee is not added on top.",
+    "We start with the AI you already use and get it set up right, then add the Grok and Claude workflows we use in our own business. The 12-month partnership is the one we recommend. The 1-month buildout is a single payment if you want the setup only. After a buildout, AI Operator is optional at $497 a month. If you want the work done for you, Operator Elite is $997 a month, all-in, by application. The $497 a month AI Operator fee is not added on top.",
 };
 
 export const PARTNERSHIP = {
@@ -43,10 +42,10 @@ export const PARTNERSHIP = {
   ongoingLabel: "Months 2 through 12: AI Operator",
   price: "$2,500",
   priceCaption: "setup today",
-  thenPrice: "then AI Operator, $500 a month",
+  thenPrice: "then AI Operator, $497 a month",
   thenCaption: "for 12 months starting next month",
   terms:
-    "$2,500 setup today, then AI Operator at $500 a month for 12 months starting next month. Monthly billing ends after those 12 payments. Continuing after that is optional, month to month, at $500.",
+    "$2,500 setup today, then AI Operator at $497 a month for 12 months starting next month. Monthly billing ends after those 12 payments. Continuing after that is optional, month to month, at $497.",
   cta: "Start the 12-month partnership",
 };
 
@@ -59,7 +58,7 @@ export const BUILDOUT = {
   priceCaption: "one time",
   terms: "About 30 days. One payment of $4,500. No subscription and nothing renews unless you add AI Operator below.",
   cta: "Start the 1-month buildout",
-  trackOption: "Add AI Operator: $500/month starting next month. Month to month, cancel anytime.",
+  trackOption: "Add AI Operator: $497/month starting next month. Month to month, cancel anytime.",
 };
 
 export const ELITE = {
@@ -68,7 +67,7 @@ export const ELITE = {
   name: "Operator Elite",
   summary:
     "For clients who keep asking us to do the work for them. Everything in the AI Done buildout, plus our crew runs one growth recipe for you every month.",
-  allIn: "Operator Elite is $1,000 a month, all-in. The $500 a month AI Operator fee is not added on top.",
+  allIn: "Operator Elite is $997 a month, all-in. The $497 a month AI Operator fee is not added on top.",
   monthOneLabel: "Month 1, the full systems buildout (same as AI Done today)",
   skipMonthOne: "If you're already an AI Done client, you skip month 1.",
   monthlyLabel: "Every month after that",
@@ -93,10 +92,10 @@ export const ELITE = {
     "Ad spend, paid tools beyond the HighLevel sub-account, and your own CRM or brokerage systems are not included. You pay those directly. Anything outside this list gets a quote first.",
   close:
     "AI Done gets you set up and teaches you to run it. That's the deal. Want us to do the work for you? That's Operator Elite. Anything else, we quote it first. No surprises either way.",
-  price: "$1,000",
+  price: "$997",
   priceCaption: "a month, all-in.",
   terms:
-    "No separate setup fee. $1,000 a month, all-in. The $500 a month AI Operator fee is not added on top. Apply, and we'll book a call.",
+    "No separate setup fee. $997 a month, all-in. The $497 a month AI Operator fee is not added on top. Apply, and we'll book a call.",
   cta: "Apply / book a call",
   ctaHelp: "We'll reply and book a call. There's no self-serve checkout for Operator Elite.",
   interest: "AI Done",
@@ -128,7 +127,7 @@ export const PROVIDE = [
 /** Buildout card only. The partnership card keeps PROVIDE. */
 export const BUILDOUT_PROVIDE = [
   ...PROVIDE,
-  "Optional AI Operator ($500/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
+  "Optional AI Operator ($497/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
 ];
 
 export const STEPS = {
@@ -140,7 +139,7 @@ export const STEPS = {
     {
       when: "Today",
       title: "Choose a plan and check out",
-      body: "The 12-month partnership is a $2,500 setup today, then AI Operator at $500 a month for 12 months starting next month. The 1-month buildout is $4,500 once. Stripe sends your receipt.",
+      body: "The 12-month partnership is a $2,500 setup today, then AI Operator at $497 a month for 12 months starting next month. The 1-month buildout is $4,500 once. Stripe sends your receipt.",
     },
     {
       when: "Next business day",
@@ -155,22 +154,22 @@ export const STEPS = {
     {
       when: "Months 2 through 12",
       title: "AI Operator stays with the partnership",
-      body: "On the 12-month partnership, AI Operator is $500 a month for 12 months, starting next month. It covers ongoing maintenance, additional training, updates, and troubleshooting. The 1-month buildout ends when the month ends.",
+      body: "On the 12-month partnership, AI Operator is $497 a month for 12 months, starting next month. It covers ongoing maintenance, additional training, updates, and troubleshooting. The 1-month buildout ends when the month ends.",
     },
     {
       when: "After the month",
       title: "Optional AI Operator",
-      body: "Add AI Operator on the buildout checkout if you want it: $500/month starting next month. Month to month, cancel anytime. It covers ongoing maintenance, additional training, updates, and troubleshooting. If you leave it off, the buildout ends and nothing else is charged.",
+      body: "Add AI Operator on the buildout checkout if you want it: $497/month starting next month. Month to month, cancel anytime. It covers ongoing maintenance, additional training, updates, and troubleshooting. If you leave it off, the buildout ends and nothing else is charged.",
     },
     {
       when: "After month 12",
       title: "The partnership ends",
-      body: "The 12-month commitment is complete. Continue AI Operator month to month at $500 only if you choose to.",
+      body: "The 12-month commitment is complete. Continue AI Operator month to month at $497 only if you choose to.",
     },
     {
       when: "By application",
       title: "Operator Elite",
-      body: "Operator Elite is $1,000 a month, all-in. Apply, and we'll book a call. The $500 a month AI Operator fee is not added on top. There's no self-serve checkout for this tier.",
+      body: "Operator Elite is $997 a month, all-in. Apply, and we'll book a call. The $497 a month AI Operator fee is not added on top. There's no self-serve checkout for this tier.",
     },
   ],
 };
@@ -238,11 +237,11 @@ export const faq = [
   },
   {
     q: "How do I pay for the 12-month partnership?",
-    a: "You pay a $2,500 setup fee today. Then AI Operator at $500 a month for 12 months, starting next month. Monthly billing ends after those 12 payments. Nothing else is charged unless you choose to continue AI Operator month to month at $500. Checkout is Stripe.",
+    a: "You pay a $2,500 setup fee today. Then AI Operator at $497 a month for 12 months, starting next month. Monthly billing ends after those 12 payments. Nothing else is charged unless you choose to continue AI Operator month to month at $497. Checkout is Stripe.",
   },
   {
     q: "How do I pay for the 1-month buildout?",
-    a: "One payment of $4,500 through Stripe. About 30 days of consulting and systems setup. You can add AI Operator at checkout: $500/month starting next month. Month to month, cancel anytime. If you leave it off, nothing renews.",
+    a: "One payment of $4,500 through Stripe. About 30 days of consulting and systems setup. You can add AI Operator at checkout: $497/month starting next month. Month to month, cancel anytime. If you leave it off, nothing renews.",
   },
   {
     q: "What happens after I pay?",
@@ -250,11 +249,11 @@ export const faq = [
   },
   {
     q: "What happens after the month?",
-    a: "If you added AI Operator, $500/month starts next month. Month to month, cancel anytime. If you left it off, the buildout ends and nothing else is charged.",
+    a: "If you added AI Operator, $497/month starts next month. Month to month, cancel anytime. If you left it off, the buildout ends and nothing else is charged.",
   },
   {
     q: "What happens after month 12?",
-    a: "The 12-month partnership ends. Nothing else is charged unless you choose to continue AI Operator month to month at $500.",
+    a: "The 12-month partnership ends. Nothing else is charged unless you choose to continue AI Operator month to month at $497.",
   },
   {
     q: "What does the rest of the year include?",
@@ -262,11 +261,11 @@ export const faq = [
   },
   {
     q: "What is Operator Elite?",
-    a: "Operator Elite is $1,000 a month, all-in, for clients who want us to do the work for them. It includes the AI Done buildout, the monthly group training, a monthly strategy call with Russ, and one production lane we run for you: Content (newsletter, a PREP record session, clips, and website updates) or Attraction (two webinars a month and a follow-up newsletter). You apply, and we book a call. There's no self-serve checkout. The $500 a month AI Operator fee is not added on top.",
+    a: "Operator Elite is $997 a month, all-in, for clients who want us to do the work for them. It includes the AI Done buildout, the monthly group training, a monthly strategy call with Russ, and one production lane we run for you: Content (newsletter, a PREP record session, clips, and website updates) or Attraction (two webinars a month and a follow-up newsletter). You apply, and we book a call. There's no self-serve checkout. The $497 a month AI Operator fee is not added on top.",
   },
   {
     q: "How do I pay for Operator Elite?",
-    a: "Operator Elite is $1,000 a month, all-in. The $500 a month AI Operator fee is not added on top. There is no Operator Elite checkout on this page. Use Apply / book a call, and we'll go over fit, timing, and how billing works.",
+    a: "Operator Elite is $997 a month, all-in. The $497 a month AI Operator fee is not added on top. There is no Operator Elite checkout on this page. Use Apply / book a call, and we'll go over fit, timing, and how billing works.",
   },
   {
     q: "Can I switch from the 12-month partnership to Operator Elite?",
@@ -290,7 +289,7 @@ export const CHECKOUT_COPY = {
     submit:
       "One payment for AI Done: 1-Month Buildout. We'll reach out the next business day to book your kickoff.",
     trackSubmit:
-      "One payment of $4,500 today. AI Done Track is $497/month starting next month. Month to month, cancel anytime.",
+      "One payment of $4,500 today. AI Operator is $497/month starting next month. Month to month, cancel anytime.",
   },
 };
 
