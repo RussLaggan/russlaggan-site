@@ -135,6 +135,9 @@ export function SiteHeader() {
           <a href="/ai-done" onClick={close}>
             AI Done
           </a>
+          <a href="/sphere" onClick={close}>
+            Sphere
+          </a>
           <a href="/about" onClick={close}>
             About
           </a>
