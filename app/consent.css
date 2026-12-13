@@ -1,0 +1,53 @@
+/* Legal pages, footer legal links and cookie banner theme. */
+.legal-links {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+}
+.legal-links a { color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.legal-links a:hover { color: #ef5d17; }
+.legal-links + .legal { margin-top: 18px; }
+
+.legal-doc { padding: 56px 0 80px; min-height: 60vh; }
+.legal-doc-wrap { max-width: 760px; overflow-wrap: anywhere; }
+.legal-doc h1 { margin: 8px 0 6px; font-size: clamp(30px, 6vw, 44px); letter-spacing: -0.04em; line-height: 1.1; }
+.legal-doc h2 { margin: 34px 0 10px; font-size: 22px; letter-spacing: -0.02em; }
+.legal-doc h3 { margin: 22px 0 8px; font-size: 17px; }
+.legal-doc p, .legal-doc li { color: #3f3f46; line-height: 1.65; font-size: 16px; }
+.legal-doc p { margin: 12px 0; }
+.legal-doc ul { margin: 10px 0; padding-left: 22px; }
+.legal-doc li { margin: 6px 0; }
+.legal-doc a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.legal-updated { color: var(--muted); font-size: 14px; }
+.legal-btn { cursor: pointer; border: 0; }
+
+/* Cookie banner: site colors, three buttons with equal prominence. */
+#cc-main {
+  --cc-font-family: var(--font-geist), "Geist Sans", Geist, ui-sans-serif, system-ui, sans-serif;
+  --cc-bg: #ffffff;
+  --cc-primary-color: #18181b;
+  --cc-secondary-color: #3f3f46;
+  --cc-btn-primary-bg: #1e3a5f;
+  --cc-btn-primary-color: #ffffff;
+  --cc-btn-primary-border-color: #1e3a5f;
+  --cc-btn-primary-hover-bg: #365f91;
+  --cc-btn-primary-hover-color: #ffffff;
+  --cc-btn-primary-hover-border-color: #365f91;
+  --cc-btn-secondary-bg: #1e3a5f;
+  --cc-btn-secondary-color: #ffffff;
+  --cc-btn-secondary-border-color: #1e3a5f;
+  --cc-btn-secondary-hover-bg: #365f91;
+  --cc-btn-secondary-hover-color: #ffffff;
+  --cc-btn-secondary-hover-border-color: #365f91;
+  --cc-toggle-on-bg: #1e3a5f;
+  --cc-separator-border-color: rgba(24, 24, 27, 0.1);
+  --cc-cookie-category-block-bg: #f7f7f8;
+  --cc-cookie-category-block-border: rgba(24, 24, 27, 0.08);
+  --cc-link-color: #1e3a5f;
+  --cc-overlay-bg: rgba(18, 8, 24, 0.5);
+}
+#cc-main .cm { max-width: min(30rem, calc(100vw - 2rem)); }
+#cc-main .cm__footer a, #cc-main .pm__footer a { font-weight: 600; }
+#cc-main .cm__footer { display: flex; flex-wrap: wrap; gap: 6px 16px; }
