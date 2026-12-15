@@ -48,7 +48,7 @@ const offerSchema = {
     price: "97",
     priceCurrency: "USD",
     url,
-    description: "$97 for Month 1, then $497 per month starting Month 2. Month to month. Cancel anytime.",
+    description: "$97 for Month 1, then $497 per month starting Month 2. 6-month minimum commitment.",
   },
 };
 

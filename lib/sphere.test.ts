@@ -9,6 +9,7 @@ import {
   SPHERE_PAGE,
   SPHERE_PRICE_ID_DEFAULT,
   SPHERE_PRODUCT_ID_DEFAULT,
+  SPHERE_COMMITMENT_MONTHS,
   SPHERE_SUBMIT_MESSAGE,
   eventCarriesRunMySphere,
   isRunMySphereMetadata,
@@ -63,8 +64,18 @@ test("sphere checkout is a subscription with the intro coupon and no promo-code 
   assert.equal(params.billing_address_collection, "auto");
   assert.deepEqual(params.phone_number_collection, { enabled: true });
   assert.equal(params.custom_text?.submit?.message, SPHERE_SUBMIT_MESSAGE);
-  assert.equal(params.custom_text?.submit?.message, "$97 today for Month 1, then $497/month starting next month.");
-  assert.deepEqual(params.metadata, { offer: SPHERE_OFFER, site_page: SPHERE_PAGE });
+  assert.equal(
+    params.custom_text?.submit?.message,
+    "6-month minimum commitment: $97 for Month 1, then $497/month for at least months 2 through 6",
+  );
+  assert.equal(params.custom_text?.terms_of_service_acceptance, undefined);
+  assert.equal(params.consent_collection, undefined);
+  assert.deepEqual(params.metadata, {
+    offer: SPHERE_OFFER,
+    site_page: SPHERE_PAGE,
+    commitment_months: SPHERE_COMMITMENT_MONTHS,
+  });
+  assert.equal(SPHERE_COMMITMENT_MONTHS, "6");
   assert.deepEqual(params.subscription_data?.metadata, params.metadata);
   assert.equal(
     params.success_url,
@@ -96,8 +107,10 @@ test("AI Done bolt-on is omitted until a price exists and the form asks for it",
     { price: "price_addon", quantity: 1 },
   ]);
   assert.equal(priced.metadata?.offer, SPHERE_OFFER);
+  assert.equal(priced.metadata?.commitment_months, "6");
   assert.equal(priced.metadata?.addon, "ai-done");
   assert.equal(priced.subscription_data?.metadata?.addon, "ai-done");
+  assert.equal(priced.subscription_data?.metadata?.commitment_months, "6");
 });
 
 test("sphere price and intro coupon must match the live shape", () => {
@@ -197,7 +210,13 @@ test("sphere page copy stays practical, unhyped, and free of a phone number", ()
   assert.equal(joined.includes("tel:"), false);
   assert.equal(copy.includes("russ@russlaggan.com"), true);
   assert.equal(copy.includes("Start Month 1 for $97"), true);
-  assert.equal(copy.includes("Then $497/month ongoing · Cancel anytime"), true);
+  assert.equal(copy.includes("Then $497/month · 6-month minimum commitment"), true);
+  assert.equal(copy.includes("A full list of every agent in your market, with a dossier on each one"), true);
+  assert.equal(copy.includes("Your Sphere funnels, built for you"), true);
+  assert.equal(/cancel anytime/i.test(joined), false);
+  assert.equal(/month to month/i.test(joined), false);
+  assert.equal(/lock-in/i.test(joined), false);
+  assert.equal(joined.includes("consent_collection"), false);
   assert.equal(copy.includes("handed a login and a hope"), true);
   assert.equal(copy.includes("Russ holds the method. Brett holds the systems."), true);
   assert.equal(copy.includes("formerly VP of Training and VP of Growth at eXp Realty and Vice President of Recruiting at Fathom Realty"), true);

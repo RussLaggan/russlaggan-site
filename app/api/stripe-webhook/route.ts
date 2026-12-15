@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   }
 
   const subscription = event.data.object as Stripe.Subscription;
-  // RunMySphere is month to month. Do not wrap it in the 3-month coaching schedule.
+  // Sphere stores a 6-month minimum in metadata. Do not wrap it in the 3-month coaching schedule.
   if (isRunMySphereMetadata(subscription.metadata)) {
     return NextResponse.json({ received: true, skipped: true, offer: SPHERE_OFFER });
   }
