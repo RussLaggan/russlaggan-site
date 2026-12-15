@@ -119,11 +119,11 @@ test("shared copy has one subtitle, no em dash, and no retired monthly offer", (
   assert.equal(CHECKOUT_COPY.partnership.description, "AI Done Partnership setup fee");
   assert.equal(
     BUILDOUT.trackOption,
-    "Add AI Done Track: $497/month starting next month. Month to month, cancel anytime.",
+    "Add AI Operator: $497/month starting next month. Month to month, cancel anytime.",
   );
   assert.deepEqual(BUILDOUT_PROVIDE, [
     ...PROVIDE,
-    "Optional AI Done Track ($497/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
+    "Optional AI Operator ($497/month, month to month): monthly AI updates and extra training to keep you current, help learning more and troubleshooting issues, and done-for-you system updates so it always runs on the newest improvements.",
   ]);
   assert.equal(PROVIDE.some((item) => item.includes("AI Done Track")), false);
   assert.equal(copy.includes("Ask about AI Done Track"), false);
@@ -350,7 +350,7 @@ test("thank-you uses founder copy for a founder session, standard copy otherwise
   );
   assert.equal(
     THANK_YOU.partnership,
-    "Your setup is paid. Monthly billing of $497 starts next month and runs for 12 months. We'll reach out the next business day to book your kickoff.",
+    "Your setup is paid. AI Operator billing of $497 starts next month and runs for 12 months. We'll reach out the next business day to book your kickoff.",
   );
   assert.equal(THANK_YOU.founder.includes("$1,500"), false);
   assert.equal(/\$1,500 off/i.test(THANK_YOU.founder), false);

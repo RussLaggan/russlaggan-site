@@ -32,7 +32,7 @@ const offerSchema = {
       price: "2500",
       priceCurrency: "USD",
       url,
-      description: "$2,500 setup today, then $497 a month for 12 months starting next month.",
+      description: "$2,500 setup today, then AI Operator at $497 a month for 12 months starting next month.",
     },
     {
       "@type": "Offer",
@@ -41,6 +41,15 @@ const offerSchema = {
       priceCurrency: "USD",
       url,
       description: "One payment of $4,500 for about 30 days of consulting and systems setup.",
+    },
+    {
+      "@type": "Offer",
+      name: "Operator Elite",
+      price: "997",
+      priceCurrency: "USD",
+      url,
+      description:
+        "$997 a month, all-in, by application. No separate setup fee. The $497 a month AI Operator fee is not added on top. There is no self-serve checkout.",
     },
   ],
 };
