@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
+import { SPHERE_OFFER, eventCarriesRunMySphere } from "./sphere";
 import {
   PARTNERSHIP_OFFER,
   isPartnershipCheckout,
@@ -414,6 +415,10 @@ export async function handleAiDoneStripeEvent(
   stripe: Stripe,
   event: Stripe.Event,
 ): Promise<NextResponse | null> {
+  // Sphere stores a 6-month minimum in metadata. Do not attach an AI Done term.
+  if (eventCarriesRunMySphere(event.data.object)) {
+    return NextResponse.json({ received: true, skipped: true, offer: SPHERE_OFFER });
+  }
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     return handleCheckoutCompleted(stripe, event.data.object);
   }

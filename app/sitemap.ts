@@ -23,6 +23,7 @@ const paths = [
   "/real-estate",
   "/refunds",
   "/speaking",
+  "/sphere",
   "/sphere-and-lead-generation",
   "/terms",
   "/three-recipes",
