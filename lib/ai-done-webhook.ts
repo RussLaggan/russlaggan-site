@@ -415,7 +415,7 @@ export async function handleAiDoneStripeEvent(
   stripe: Stripe,
   event: Stripe.Event,
 ): Promise<NextResponse | null> {
-  // RunMySphere bills month to month on its own subscription. Do not attach an AI Done term.
+  // Sphere stores a 6-month minimum in metadata. Do not attach an AI Done term.
   if (eventCarriesRunMySphere(event.data.object)) {
     return NextResponse.json({ received: true, skipped: true, offer: SPHERE_OFFER });
   }

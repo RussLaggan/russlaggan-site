@@ -11,7 +11,10 @@ export const SPHERE_INTRO_COUPON_ID_DEFAULT = "5bolmaNv";
 /** $400 off once, so the $497 monthly price bills $97 on the first invoice. */
 export const SPHERE_INTRO_AMOUNT_OFF = 40000;
 
-export const SPHERE_SUBMIT_MESSAGE = "$97 today for Month 1, then $497/month starting next month.";
+export const SPHERE_COMMITMENT_MONTHS = "6";
+/** Shown beside the pay button. No terms checkbox: the live account's ToS URL was not confirmed. */
+export const SPHERE_SUBMIT_MESSAGE =
+  "6-month minimum commitment: $97 for Month 1, then $497/month for at least months 2 through 6";
 
 export type SphereConfig = {
   productId: string;
@@ -108,6 +111,7 @@ export function sphereCheckoutSessionParams(input: {
   const metadata: Stripe.MetadataParam = {
     offer: SPHERE_OFFER,
     site_page: SPHERE_PAGE,
+    commitment_months: SPHERE_COMMITMENT_MONTHS,
     ...(addon ? { addon } : {}),
   };
 

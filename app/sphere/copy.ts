@@ -6,12 +6,12 @@
 
 export const CONTACT_EMAIL = "russ@russlaggan.com";
 export const CTA = "Start Month 1 for $97";
-export const CTA_NOTE = "Then $497/month ongoing · Cancel anytime";
+export const CTA_NOTE = "Then $497/month · 6-month minimum commitment";
 
 export const PAGE = {
   title: "RunMySphere (Sphere)",
   description:
-    "Sphere is done-with-you sphere-of-influence CRM setup and ongoing follow-up for real estate agents. $97 for Month 1, then $497 a month. Month to month. Cancel anytime.",
+    "Sphere is done-with-you sphere-of-influence CRM setup and follow-up for real estate agents. $97 for Month 1, then $497 a month. 6-month minimum commitment.",
 };
 
 export const HERO = {
@@ -128,13 +128,15 @@ export const LEADS = {
 export const PRICING = {
   id: "pricing",
   label: "Pricing",
-  title: "Month 1 is the setup. Then it runs month to month.",
+  title: "Month 1 is the setup. Six months minimum.",
   name: "Sphere",
   summary:
-    "Full setup and onboarding in Month 1. After that, the follow-up keeps running. No long-term lock-in.",
+    "Full setup and onboarding in Month 1, including the agent list, dossiers, and your Sphere funnels. Then $497 a month. 6-month minimum commitment.",
   includedLabel: "What's included",
   included: [
     "Five-step system: capture contacts, organize the sphere, follow-up, reminders, reporting",
+    "A full list of every agent in your market, with a dossier on each one",
+    "Your Sphere funnels, built for you",
     "The Spheramid tiers: A, B, C, and D",
     "Russ's 5-step Jumpstart sequence and ongoing drip campaigns",
     "GoHighLevel for the list, and AI for the repeatable writing, drips, and reminders",
@@ -145,7 +147,7 @@ export const PRICING = {
   priceCaption: "for Month 1",
   thenPrice: "Then $497/month starting Month 2",
   terms:
-    "$97 today for Month 1, the full setup and onboarding. Then $497 a month starting Month 2. Month to month. No long-term lock-in. Cancel anytime.",
+    "$97 today for Month 1, the full setup and onboarding. Then $497 a month starting Month 2, for at least months 2 through 6. 6-month minimum commitment.",
   secure: "Secure checkout by Stripe.",
   ask: "Questions before you start",
 };
@@ -158,11 +160,11 @@ export const QUESTIONS = {
 export const faq = [
   {
     q: "What do I pay?",
-    a: "$97 today for Month 1, the full setup and onboarding. Then $497 a month starting Month 2. Month to month. No long-term lock-in. Cancel anytime. Checkout is Stripe.",
+    a: "$97 today for Month 1, the full setup and onboarding. Then $497 a month starting Month 2, for at least months 2 through 6. 6-month minimum commitment. Checkout is Stripe.",
   },
   {
     q: "What is Month 1?",
-    a: "We build the list with you, sort every person into the Spheramid tiers, and stand up GoHighLevel with Russ's 5-step Jumpstart sequence and the ongoing drips.",
+    a: "We build the list with you, including a full list of every agent in your market and a dossier on each one. We sort the Spheramid tiers, build your Sphere funnels, and stand up GoHighLevel with Russ's 5-step Jumpstart sequence and the drips.",
   },
   {
     q: "What happens after I pay?",
@@ -190,11 +192,11 @@ export const CLOSER = {
 export const THANK_YOU = {
   title: "You're in.",
   enrolled:
-    "Month 1 is paid. $97 covers the full setup and onboarding. $497 a month starts next month. Month to month. Cancel anytime.",
+    "Month 1 is paid. $97 covers the full setup and onboarding. $497 a month starts next month. 6-month minimum commitment.",
   pending:
-    "Your checkout is in, and the payment is still clearing. Month 1 is $97. Then $497 a month, month to month. Cancel anytime.",
+    "Your checkout is in, and the payment is still clearing. Month 1 is $97. Then $497 a month. 6-month minimum commitment.",
   unverified:
-    "If your checkout just went through, you're in. $97 covers Month 1. Then $497 a month, month to month. Cancel anytime.",
+    "If your checkout just went through, you're in. $97 covers Month 1. Then $497 a month. 6-month minimum commitment.",
   next: "We reach out the next business day to kick off your sphere capture and GoHighLevel setup.",
   mismatch: `We couldn't match this checkout to Sphere. Email ${CONTACT_EMAIL} and we'll sort it out.`,
   receipt: "Watch your email for your Stripe receipt.",
