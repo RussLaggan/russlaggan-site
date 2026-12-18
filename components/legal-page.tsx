@@ -3,13 +3,21 @@ import type { ReactNode } from "react";
 export const LEGAL_UPDATED = "December 12, 2026";
 export const LEGAL_EMAIL = "russ@russlaggan.com";
 
-export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
+export function LegalPage({
+  title,
+  updated = LEGAL_UPDATED,
+  children,
+}: {
+  title: string;
+  updated?: string;
+  children: ReactNode;
+}) {
   return (
     <main className="field legal-doc">
       <div className="wrap legal-doc-wrap">
         <p className="label">Legal</p>
         <h1>{title}</h1>
-        <p className="legal-updated">Last updated: {LEGAL_UPDATED}</p>
+        <p className="legal-updated">Last updated: {updated}</p>
         {children}
       </div>
     </main>

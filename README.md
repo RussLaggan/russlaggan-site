@@ -3,6 +3,22 @@
 Next.js site for russlaggan.com. Run `npm run dev`, `npm run build` and `npm test`.
 Environment variable names live in `.env.example`. Real values go in Vercel.
 
+## Contact form (`/api/contact`)
+
+A submission is emailed through Resend. `RESEND_API_KEY` is required and is already
+set in Vercel Production and Preview. If the key is missing, or Resend does not
+accept the message, the response is an error and the dialog says "That did not send.
+Try again."
+
+The message goes to the same inboxes as `ops/contact.gs`: `russ@russlaggan.com` and
+`brett@brettkmoore.com`. Reply-To is the address the visitor entered, so a reply
+goes to them. The sender is `Russ Laggan <russ@send.russlaggan.com>` unless
+`EMAIL_FROM` is set. `CONTACT_TO_EMAIL` is an optional comma-separated override of
+the inboxes. `CONTACT_WEBHOOK_URL` is no longer read.
+
+The Company field is still a honeypot. A filled honeypot returns success and sends
+nothing.
+
 ## Webinar registration (`/api/webinar-register`)
 
 Each accepted registration goes to every destination that is configured:
