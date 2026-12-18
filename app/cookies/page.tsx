@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <LegalPage title="Cookie Policy">
       <p>
-        This policy explains the cookies and similar technologies on russlaggan.com and how you control them. See our <a href="/privacy">Privacy Policy</a> for how we
+        russlaggan.com (the &ldquo;Site&rdquo;) is operated by Laggan Holdings LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;). This policy explains the cookies and similar technologies on the Site and how you control them. See our <a href="/privacy">Privacy Policy</a> for how we
         handle personal information.
       </p>
 

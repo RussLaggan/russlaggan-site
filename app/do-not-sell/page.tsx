@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LegalPage title="Do Not Sell or Share My Personal Information">
+      <p>russlaggan.com (the &ldquo;Site&rdquo;) is operated by Laggan Holdings LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;).</p>
       <p>
         We do not sell your personal information for money. Marketing cookies and pixels (such as the Meta Pixel and Google Ads) can count as
         &ldquo;sharing&rdquo; or &ldquo;selling&rdquo; under California and other state laws. They are off by default on this Site and load only if you allow the

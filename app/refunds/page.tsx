@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <LegalPage title="Refund &amp; Cancellation Policy">
+      <p>russlaggan.com is operated by Laggan Holdings LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;).</p>
       <p>All sales are final except where required by law.</p>
 
       <h2>Contact</h2>
