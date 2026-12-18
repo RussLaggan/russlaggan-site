@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 18, 2026">
+    <LegalPage title="Privacy Policy">
       <p>
         This Privacy Policy explains how Russ Laggan (&ldquo;we,&rdquo; &ldquo;us&rdquo;) collects, uses, shares and protects personal information when you
         visit russlaggan.com (the &ldquo;Site&rdquo;), register for a webinar, send us a message, or buy from us. Questions or requests: email{" "}
@@ -84,7 +84,7 @@ export default function Page() {
         <li>Hosting and delivery (Vercel).</li>
         <li>Customer relationship management and messaging (HighLevel / GoHighLevel and SureSend) for webinar registrations, reminders and follow-up.</li>
         <li>Payment processing (Stripe).</li>
-        <li>Email delivery (Resend) that sends your contact-form message, and the mailbox (Google Workspace) that receives it.</li>
+        <li>Email and mailbox tools (Google Workspace) that receive your contact-form message.</li>
         <li>Analytics and advertising providers listed above, only if you allow them.</li>
         <li>Professional advisers, and authorities where the law requires.</li>
       </ul>
