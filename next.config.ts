@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/jumpstart-webinar", destination: "/stop-chasing", permanent: false },
+      { source: "/jumpstart-offer", destination: "/unlimited-closings", permanent: false },
       { source: "/best-known-brand", destination: "/ai-done", permanent: false },
       { source: "/best-known-brand/:path*", destination: "/ai-done/:path*", permanent: false },
       { source: "/adventure", destination: "/coachingquiz", permanent: false },

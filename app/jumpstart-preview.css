@@ -16,7 +16,12 @@
 .jp-hero .hero-grid { align-items: center; }
 
 .jp-hero h1 {
-  max-width: 12em;
+  max-width: 18em;
+}
+
+.jp-hero-offer h1 {
+  max-width: none;
+  font-size: clamp(36px, 4.2vw, 56px);
 }
 
 .jp-hero .lede { color: rgba(255, 255, 255, 0.92); }

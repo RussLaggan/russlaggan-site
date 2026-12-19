@@ -10,6 +10,7 @@ import {
   INSIDE,
   PAY,
   PREVIEW,
+  PROOF,
   QUESTIONS,
   STEPS,
   faq,
@@ -36,14 +37,11 @@ export function PageView() {
         </div>
       </div>
 
-      <section className="section coach-hero jp-hero" style={{ paddingTop: "56px" }}>
+      <section className="section coach-hero jp-hero jp-hero-offer" style={{ paddingTop: "56px" }}>
         <div className="wrap hero-grid">
           <div>
             <p className="label">{HERO.label}</p>
-            <h1>
-              {HERO.titleLead}
-              <em>{HERO.titleEm}</em>
-            </h1>
+            <h1>{HERO.title}</h1>
             <p className="lede">{HERO.lede}</p>
             <div className="jp-kicker">
               {HERO.chips.map((chip) => (
@@ -98,6 +96,26 @@ export function PageView() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section" id={PROOF.id} style={{ paddingTop: 0 }}>
+        <div className="wrap jp-narrow">
+          <p className="label">{PROOF.label}</p>
+          <h2>{PROOF.title}</h2>
+          <p className="lede">{PROOF.intro}</p>
+          <div className="jp-faq">
+            {PROOF.points.map((point) => (
+              <article className="lattice-card" key={point}>
+                <p>{point}</p>
+              </article>
+            ))}
+          </div>
+          <article className="lattice-card" style={{ marginTop: "16px" }}>
+            <p className="label">A rule of thumb, not a promise</p>
+            <p style={{ marginTop: "10px" }}>{PROOF.rule}</p>
+          </article>
+          <p className="jp-source">{PROOF.source}</p>
         </div>
       </section>
 

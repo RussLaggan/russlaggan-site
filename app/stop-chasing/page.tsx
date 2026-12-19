@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { site } from "@/site";
 import { PAGE, faq } from "./copy";
 import { PageView } from "./view";
+import "@/components/webinar/webinar.css";
 import "../jumpstart-preview.css";
 
-const title = `${PAGE.title} | ${site.name}`;
+const title = PAGE.title;
 const description = PAGE.description;
-const url = `${site.url}/jumpstart-offer`;
+const url = `${site.url}/stop-chasing`;
 
 export const metadata: Metadata = {
   title,

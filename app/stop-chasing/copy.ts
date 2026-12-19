@@ -1,15 +1,16 @@
 /**
- * Preview copy for /jumpstart-webinar.
- * Voice is Russ, first person. No em dashes. No price. No income promise.
+ * Preview copy for /stop-chasing.
+ * Voice is Russ, first person. No em dashes. No price.
+ * Keep the paid program name and internal recipe name off this page.
  * Total sphere divided by 12 stays a rule of thumb that takes consistent work.
  */
 
 export const CONTACT_EMAIL = "russ@russlaggan.com";
 
 export const PAGE = {
-  title: "Free Jumpstart Masterclass Training",
+  title: "Stop Chasing. Start Attracting. | Free Training with Russ Laggan",
   description:
-    "A free live training with Russ Laggan. Stop chasing. Start attracting. Learn the 8-step Spheramid System for turning people who already know you into a repeatable sphere of influence, with zero dollars on leads and zero cold calling.",
+    "A free live training with Russ Laggan. Stop chasing. Start attracting. Turn the people who already know and trust you into your number one source of closings. No cold calling. No buying online leads.",
 };
 
 export const PREVIEW = {
@@ -18,14 +19,14 @@ export const PREVIEW = {
 };
 
 export const HERO = {
-  label: "Free live training · Jumpstart Masterclass",
+  label: "Free live training for real estate agents",
   titleLead: "Stop Chasing. Start ",
   titleEm: "Attracting.",
-  lede: "Turn the people who already know and trust you into your number one source of closings. No cold calling. No buying Zillow leads. No acting like a telemarketer.",
+  lede: "Turn the people who already know and trust you into your number one source of closings. No cold calling. No buying online leads. No acting like a telemarketer.",
   chips: ["Free live training", "Zero dollars on leads", "Zero cold calling"],
   cta: "Save my free seat",
   secondary: "See what you will learn",
-  note: "This training is free. At the end I will share how to work with me if you want help implementing it.",
+  note: "This training is free. At the end I'll share how to work with me if you want help putting it to work.",
 };
 
 export const PROBLEM = {
@@ -35,7 +36,7 @@ export const PROBLEM = {
   body: [
     "You did not get licensed so you could sit on a dialer and beg strangers for five minutes. You got in because you like people, and because you wanted to help them make a big move.",
     "Then the recipe you were handed said chase. Buy the leads. Work the cold list. Stay busy. A lot of good agents followed that recipe and ended up sounding like a call center.",
-    "The people who already know you are a different pond. They already trust you. Most of them just have not heard from you in a long time. Stay useful, stay in front of them, and you stop chasing.",
+    "The people who already know you are a different pond. They already trust you. Most of them just haven't heard from you in a long time. Stay useful, stay in touch, and you stop chasing.",
   ],
 };
 
@@ -68,8 +69,8 @@ export const PROOF = {
     },
     {
       value: "12 years",
-      label: "median seller tenure in the home",
-      note: "That is a long time to go quiet. People forget who sells real estate.",
+      label: "how long the typical seller stays in their home before selling",
+      note: "That's a long time to go quiet. People forget who sells real estate.",
     },
     {
       value: "50%",
@@ -81,39 +82,33 @@ export const PROOF = {
       label: "for agents with 16 or more years in the business",
       note: "Repeat clients and referrals. NAR 2026 Member Profile.",
     },
-    {
-      value: "~10%",
-      label: "industry sphere benchmarks cluster around this a year",
-      note: "Mike Ferry, Ninja Selling, and Tom Ferry at 10% to 20%, up to 16.7% at KW 12:2.",
-    },
   ],
   ruleLabel: "A rule of thumb, not a promise",
-  rule: "Worked right, your total sphere divided by 12 is roughly how many deals it can send you in a year. That is one-twelfth moving per year, in line with NAR's 12-year median seller tenure. That is strictly a rule of thumb, and it takes consistent work. It is not an income promise, and it is not a guaranteed return.",
-  source:
-    "Sources: NAR 2026 Profile of Home Buyers and Sellers. NAR 2026 Member Profile. Industry sphere-of-influence benchmarks from Mike Ferry, Ninja Selling, Tom Ferry, and Keller Williams 12:2.",
+  rule: "Take everybody in your sphere, meaning everybody who already knows you, and divide by 12. Stay in touch the right way, and that's roughly how many deals those people can send you in a year. Why 12? The typical seller stays in their home about 12 years, so about one in twelve people you know is moving in any given year. It's strictly a rule of thumb, and it takes consistent work. It is not an income promise, and it is not a guaranteed return.",
+  source: "Sources: NAR 2026 Profile of Home Buyers and Sellers. NAR 2026 Member Profile.",
 };
 
 export const LEARN = {
   id: "learn",
   label: "On the free training",
-  title: "The 8-step Spheramid System, without giving the whole class away.",
+  title: "The eight steps, without giving the whole class away.",
   intro:
-    "I will walk the roadmap. You will see how the pieces fit. The full build-out of every step is the work we do inside Jumpstart Masterclass, if you want help after the training.",
+    "I'll walk you through the whole roadmap so you can see how the pieces fit. Building out every step in detail is the work we do together in my coaching program, if you want help after the training.",
   steps: [
     {
       n: "01",
       title: "Build your list",
-      body: "Get a real count of the people who already know you. One list. Names, cells, and emails in one place.",
+      body: "Get a real count of the people who already know you. One list. Names, cell numbers and emails in one place.",
     },
     {
       n: "02",
-      title: "Add value",
-      body: "Show up as a resource first. The recipes are simple. You do not have to invent a new personality.",
+      title: "Be useful first",
+      body: "Show up as a resource before you ask for anything. The recipes are simple. You don't have to invent a new personality.",
     },
     {
       n: "03",
-      title: "Make the call after the value",
-      body: "You call after you have already been useful. That is a different conversation than a cold pitch.",
+      title: "Call after you've helped",
+      body: "You pick up the phone after you've already been useful. That's a different conversation than a cold pitch.",
     },
     {
       n: "04",
@@ -122,27 +117,27 @@ export const LEARN = {
     },
     {
       n: "05",
-      title: "Marketing with a place to land",
-      body: "When someone raises a hand, they go into the sphere and get worked. Nothing leaks out the bottom.",
+      title: "Catch the people who raise a hand",
+      body: "When someone shows interest, they go on your list and you follow up. Nobody leaks out the bottom.",
     },
     {
       n: "06",
-      title: "The long-term drip",
-      body: "Everybody stays in the system. Clients for life, not a burst of activity that dies in March.",
+      title: "Stay in touch all year",
+      body: "Everybody on the list hears from you on a steady rhythm. Clients for life, instead of a burst of activity that dies in March.",
     },
     {
       n: "07",
-      title: "The short-term drip",
-      body: "People who are closer to a move get the buying and selling help that matches where they are.",
+      title: "Extra help for people close to a move",
+      body: "The folks getting ready to buy or sell get help that matches where they are.",
     },
     {
       n: "08",
-      title: "The annual conversation",
+      title: "The yearly home review",
       body: "A personal market review for the people closest to you. The ones who say yes are often your next sellers.",
     },
   ],
   close:
-    "Bring your phone. We will start with the list. I will not dump every script on the call. You will leave knowing the eight steps and the first move you can make Monday morning.",
+    "Bring your phone. We'll start with the list. I won't dump every script on the call. You'll leave knowing the eight steps and the first move you can make Monday morning.",
 };
 
 export const ABOUT = {
@@ -152,8 +147,8 @@ export const ABOUT = {
   photo: "/images/russ-portrait.webp",
   alt: "Russ Laggan",
   body: [
-    "I got my license in 2005, at 33. I opened my first office in 2008, right when the market fell apart. Over the years I sold over 120 homes a year, four years in a row, built 28 offices, and worked with 1,692 agents.",
-    "I am the author of Be Followable and the creator of the Spheramid System. The work is simple to say and harder to do: stop chasing, and start attracting.",
+    "I got my license in 2005, at 33. I opened my first office in 2008, right when the market fell apart. I sold over 120 homes a year, four years in a row, built 28 offices, and worked with 1,692 agents.",
+    "I'm the author of Be Followable. The work is simple to say and harder to do: stop chasing, and start attracting.",
   ],
 };
 
@@ -174,7 +169,7 @@ export const faq = [
   },
   {
     q: "Do I need a big sphere?",
-    a: "No. You need a real list. Open your phone. Write down the people who already know you. A small list that gets worked beats a huge list that sits there.",
+    a: "No. You need a real list. Open your phone. Write down the people who already know you. A small list that you stay in touch with beats a huge list that sits there.",
   },
   {
     q: "Is this about buying more leads?",
@@ -182,11 +177,11 @@ export const faq = [
   },
   {
     q: "What if I hate cold calling?",
-    a: "Good. If you hate cold calls, do not make them. The Spheramid System starts with value, then a conversation with people who already know your name.",
+    a: "Good. If you hate cold calls, don't make them. The recipe starts with being useful, then a conversation with people who already know your name.",
   },
   {
     q: "Will you pitch something at the end?",
-    a: "I will show you the eight steps, and I will tell you how I help agents implement them if you want that help. The training itself is free and useful on its own.",
+    a: "I'll show you the eight steps, and I'll tell you how I help agents put them to work if you want that help. The training itself is free and useful on its own.",
   },
 ];
 
@@ -202,7 +197,7 @@ export const REGISTER = {
   thanksTitle: "Nothing was saved.",
   thanksBody:
     "This is a preview. Registration is not connected yet. When this page goes live, this is where your seat gets confirmed.",
-  under: "Free. This training is free. At the end I will share how to work with me if you want help implementing it.",
+  under: "Free. This training is free. At the end I'll share how to work with me if you want help putting it to work.",
   previewNote: "Preview only. Submitting this form does not register you and does not send your details anywhere.",
 };
 
