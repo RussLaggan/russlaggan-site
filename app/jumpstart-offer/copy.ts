@@ -229,4 +229,4 @@ export const CLOSER = {
 };
 
 export const DISCLAIMER =
-  "Results vary and are not guaranteed. The 2-clients-in-60-days guarantee is conditional on completing the checklist. It is not a promise of income, commission, or any dollar amount. Sphere divided by 10, if mentioned in conversation, is a rule of thumb that takes real work.";
+  "Results vary and are not guaranteed. The 2-clients-in-60-days guarantee is conditional on completing the checklist. It is not a promise of income, commission, or any dollar amount. Total sphere divided by 12, if mentioned in conversation, is a rule of thumb that takes consistent work. It is one-twelfth moving per year, in line with NAR's 12-year median seller tenure. It is never a guarantee or an income promise.";

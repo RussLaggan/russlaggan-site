@@ -1,7 +1,7 @@
 /**
  * Preview copy for /jumpstart-webinar.
  * Voice is Russ, first person. No em dashes. No price. No income promise.
- * Sphere divided by 10 stays a rule of thumb that takes real work.
+ * Total sphere divided by 12 stays a rule of thumb that takes consistent work.
  */
 
 export const CONTACT_EMAIL = "russ@russlaggan.com";
@@ -88,7 +88,7 @@ export const PROOF = {
     },
   ],
   ruleLabel: "A rule of thumb, not a promise",
-  rule: "Worked right, your sphere divided by 10 is roughly how many deals it can send you in a year. That is strictly a rule of thumb, and it takes real work. It is not an income promise, and it is not a guaranteed return.",
+  rule: "Worked right, your total sphere divided by 12 is roughly how many deals it can send you in a year. That is one-twelfth moving per year, in line with NAR's 12-year median seller tenure. That is strictly a rule of thumb, and it takes consistent work. It is not an income promise, and it is not a guaranteed return.",
   source:
     "Sources: NAR 2026 Profile of Home Buyers and Sellers. NAR 2026 Member Profile. Industry sphere-of-influence benchmarks from Mike Ferry, Ninja Selling, Tom Ferry, and Keller Williams 12:2.",
 };
