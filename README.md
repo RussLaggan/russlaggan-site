@@ -19,6 +19,16 @@ the inboxes. `CONTACT_WEBHOOK_URL` is no longer read.
 The Company field is still a honeypot. A filled honeypot returns success and sends
 nothing.
 
+## AI Done post-payment email
+
+When `/api/stripe/webhook` or `/api/stripe-webhook` gets a paid
+`checkout.session.completed` or `checkout.session.async_payment_succeeded` for
+AI Done, Resend sends two messages: a welcome note to the buyer, and a signup
+alert to `russ@russlaggan.com` and `brett@brettkmoore.com`. The sender matches
+the contact form (`Russ Laggan <russ@send.russlaggan.com>` unless `EMAIL_FROM`
+is set). Reply-To on the buyer note is `russ@russlaggan.com`. A missing key or
+a Resend error is logged. The webhook still creates the partnership schedule.
+
 ## Webinar registration (`/api/webinar-register`)
 
 Each accepted registration goes to every destination that is configured:
