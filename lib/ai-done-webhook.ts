@@ -20,6 +20,7 @@ import {
   subscriptionIdFrom,
   subscriptionIdFromInvoice,
 } from "./ai-done-partnership";
+import { notifyAiDonePurchaseSafely } from "./ai-done-mail";
 
 function scheduleIdOf(schedule: string | Stripe.SubscriptionSchedule | null): string | null {
   return subscriptionIdFrom(schedule);
@@ -420,7 +421,11 @@ export async function handleAiDoneStripeEvent(
     return NextResponse.json({ received: true, skipped: true, offer: SPHERE_OFFER });
   }
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    return handleCheckoutCompleted(stripe, event.data.object);
+    const session = event.data.object;
+    const response = await handleCheckoutCompleted(stripe, session);
+    // Mail runs after the schedule path and never changes the webhook result.
+    await notifyAiDonePurchaseSafely(stripe, session);
+    return response;
   }
   if (event.type === "invoice.paid") {
     return handleInvoicePaid(stripe, event.data.object);

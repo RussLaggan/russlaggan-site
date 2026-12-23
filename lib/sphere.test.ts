@@ -169,7 +169,7 @@ test("runmysphere is ignored by the AI Done partnership check and by both webhoo
   const coaching = read("../app/api/stripe-webhook/route.ts");
   const dedicated = read("../app/api/stripe/webhook/route.ts");
   assert.match(aiDone, /if \(eventCarriesRunMySphere\(event\.data\.object\)\)/);
-  assert.ok(aiDone.indexOf("eventCarriesRunMySphere(event.data.object)") < aiDone.indexOf("return handleCheckoutCompleted"));
+  assert.ok(aiDone.indexOf("eventCarriesRunMySphere(event.data.object)") < aiDone.indexOf("handleCheckoutCompleted(stripe, session)"));
   assert.match(coaching, /if \(isRunMySphereMetadata\(subscription\.metadata\)\)/);
   assert.ok(
     coaching.indexOf("isRunMySphereMetadata(subscription.metadata)") < coaching.indexOf("subscriptionSchedules.create"),
