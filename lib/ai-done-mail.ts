@@ -24,7 +24,7 @@ const TRACK_ADDON = "track";
 export const AI_DONE_REPLY_TO = "russ@russlaggan.com";
 export const AI_DONE_CC = "brett@brettkmoore.com";
 export const AI_DONE_INTERNAL_TO = ["russ@russlaggan.com", "brett@brettkmoore.com"] as const;
-export const AI_DONE_KICKOFF_URL = "https://calendar.app.google/NYHRzBiwuCnPcZHL7";
+export const AI_DONE_KICKOFF_URL = "https://calendar.app.google/vUEpdovEM7BXPvdM9";
 export const AI_DONE_WELCOME_IDEMPOTENCY_PREFIX = "ai-done-welcome/";
 export const AI_DONE_ALERT_IDEMPOTENCY_PREFIX = "ai-done-alert/";
 
